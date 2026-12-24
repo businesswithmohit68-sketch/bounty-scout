@@ -1,0 +1,34 @@
+[sentry] no SENTRY_DSN in env — recording local trace JSON only
+
+=== Bounty Scout v1 — ranked listings ===
+    35.0  DEV Sentry Agent Tracing Challenge
+          Prize: 3000; deadline: December 9; verdict: worth entering.
+    35.0  DEV Presage SmartSpectra Challenge
+          Prize: 3000; deadline: December 9; verdict: worth entering.
+    15.0  Superteam Build Station Winter Challenge
+          Prize: 1000; deadline: 10 December 2026; verdict: worth entering.
+    15.0  Superteam TokenPocket Holiday Creator Challenge
+          Prize: 1000; deadline: January 4, 2027; verdict: worth entering.
+     0.0  Devpost Twilio Voice AI Hackathon
+          unreachable: HTTP 403
+     0.0  Devpost Open Agentic Web Challenge
+          unreachable: HTTP 0
+
+=== v1 trace summary ===
+  version: v1
+  listings: 6
+  passes: 2
+  fetch_calls: 16
+  fetch_errors: 8
+  tool_calls: 32
+  broken_tool_calls: 8
+  broken_tools: ['fetch_listing']
+  model_calls: 8
+  input_tokens_est: 209264
+  output_tokens_est: 118
+  model_latency_ms_total: 140.6
+  model_latency_ms_p95: 61.5
+  slowest_tool: extract_fields 59.1 ms
+  wall_ms: 280.1
+
+Local trace written to traces/v1.json
