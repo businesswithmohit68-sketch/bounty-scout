@@ -1,0 +1,746 @@
+{
+  "version": "v1",
+  "model": "mock-extractive-v1",
+  "live": false,
+  "summary": {
+    "version": "v1",
+    "listings": 6,
+    "passes": 2,
+    "fetch_calls": 16,
+    "fetch_errors": 8,
+    "tool_calls": 32,
+    "broken_tool_calls": 8,
+    "broken_tools": [
+      "fetch_listing"
+    ],
+    "model_calls": 8,
+    "input_tokens_est": 209264,
+    "output_tokens_est": 118,
+    "model_latency_ms_total": 2859.5,
+    "model_latency_ms_p95": 690.0,
+    "slowest_tool": "extract_fields 170.074 ms",
+    "wall_ms": 4221.4
+  },
+  "spans": [
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 3801.156,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://dev.to/challenges/sentry-2026-12-02\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 93984
+      },
+      "status": "ok",
+      "duration_ms": 12.007
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 3817.255,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-sentry\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 3020
+      },
+      "status": "ok",
+      "duration_ms": 93.7
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 3915.122,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>Sentry Agent Tracing Challenge - DEV Challenge - DEV Community</title>\\n    \\n  <link rel=\\\"canonical\\\" href=\\\"https://dev.to/challenges/sentry-2026-12-02\\\" />\\n  <meta name=\\\"description\\\" content=\\\"Sentry Agent Tracing Challenge - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"keywords\\\" content=\\\"software development, engineering, rails, javascript, ruby\\\">\\n\\n  <meta property=\\\"og:type\\\" content=\\\"article\\\" />\\n  <meta property=\\\"og:url\\\" content=\\\"https://dev.to/challenges/sentry-2026-12-02\\\" />\\n  <meta property=\\\"og:title\\\" content=\\\"Sentry Agent Tracing Challenge - DEV Challenge \\u2014 DEV Community\\\" />\\n  <meta property=\\\"og:image\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1313/97924d40-b573-4446-9488-744e65286199.png\\\">\\n  <meta property=\\\"og:description\\\" content=\\\"Sentry Agent Tracing Challenge\\\" />\\n  <meta property=\\\"og:site_name\\\" content=\\\"DEV Community\\\" />\\n\\n  <meta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\">\\n  <meta name=\\\"twitter:site\\\" content=\\\"@thepracticaldev\\\">\\n  <meta name=\\\"twitter:title\\\" content=\\\"Sentry Agent Tracing Challenge - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"twitter:description\\\" content=\\\"Sentry Agent Tracing Challenge\\\">\\n  <meta name=\\\"twitter:image:src\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1313/97924d40-b573-4446-9488-744e65286199.png\\\">\\n\\n      <meta name=\\\"last-updated\\\" content=\\\"2026-12-21 16:32:09 UTC\\\">\\n      <meta name=\\\"user-signed-in\\\" content=\\\"false\\\">\\n      <meta name=\\\"head-cached-at\\\" content=\\\"1797870729\\\">\\n      <meta name=\\\"environment\\\" content=\\\"production\\\">\\n      <link rel=\\\"stylesheet\\\" href=\\\"https://assets.dev.to/assets/minimal-128bd4f1a779b27c2a8cbaba6791db8aa16b5fd57f87e3959650655b67944a64.css\\\" media=\\\"all\\\" id=\\\"main-minimal-stylesheet\\\" />\\n<link rel=\\\"stylesheet\\\" href=\\\"https://assets.dev.to/assets/views-def883d4f1a76\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 26976,
+        "gen_ai.usage.output_tokens": 14,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 3000; deadline: December 9; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 288.739
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4204.267,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-sentry\", \"prize_usd\": 3000}",
+        "bounty_scout.score": 35.0
+      },
+      "status": "ok",
+      "duration_ms": 0.013
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4204.497,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://dev.to/challenges/presage-2026-12-09\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 99971
+      },
+      "status": "ok",
+      "duration_ms": 4.81
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4210.145,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-presage\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 4000
+      },
+      "status": "ok",
+      "duration_ms": 95.042
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4305.599,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge - DEV Community</title>\\n    \\n  <link rel=\\\"canonical\\\" href=\\\"https://dev.to/challenges/presage-2026-12-09\\\" />\\n  <meta name=\\\"description\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"keywords\\\" content=\\\"software development, engineering, rails, javascript, ruby\\\">\\n\\n  <meta property=\\\"og:type\\\" content=\\\"article\\\" />\\n  <meta property=\\\"og:url\\\" content=\\\"https://dev.to/challenges/presage-2026-12-09\\\" />\\n  <meta property=\\\"og:title\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge \\u2014 DEV Community\\\" />\\n  <meta property=\\\"og:image\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1314/1d694a07-30d9-4a8f-92d6-7572e94c4f4b.png\\\">\\n  <meta property=\\\"og:description\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two\\\" />\\n  <meta property=\\\"og:site_name\\\" content=\\\"DEV Community\\\" />\\n\\n  <meta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\">\\n  <meta name=\\\"twitter:site\\\" content=\\\"@thepracticaldev\\\">\\n  <meta name=\\\"twitter:title\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"twitter:description\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two\\\">\\n  <meta name=\\\"twitter:image:src\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1314/1d694a07-30d9-4a8f-92d6-7572e94c4f4b.png\\\">\\n\\n      <meta name=\\\"last-updated\\\" content=\\\"2026-12-21 17:21:16 UTC\\\">\\n      <meta name=\\\"user-signed-in\\\" content=\\\"false\\\">\\n      <meta name=\\\"head-cached-at\\\" content=\\\"1797873676\\\">\\n      <meta name=\\\"environment\\\" content=\\\"production\\\">\\n      <link rel=\\\"stylesheet\\\" href=\\\"https://assets.dev.to/assets/minimal-128bd4f1a779b27c2a8cbaba6791db8aa16b5fd57f87e3959650655b67944a64.css\\\" media=\\\"all\\\" id=\\\"main-minimal-\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 28406,
+        "gen_ai.usage.output_tokens": 14,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 3000; deadline: December 9; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 310.736
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4616.763,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-presage\", \"prize_usd\": 3000}",
+        "bounty_scout.score": 35.0
+      },
+      "status": "ok",
+      "duration_ms": 0.015
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4617.001,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 72384
+      },
+      "status": "ok",
+      "duration_ms": 79.63
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4696.963,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-build-station\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 690
+      },
+      "status": "ok",
+      "duration_ms": 86.585
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4783.972,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html><html data-theme=\\\"light\\\" lang=\\\"en\\\" data-dpl-id=\\\"dpl_GJjwXyWrgZJwJM8zT23opjheJow9\\\"><head><meta charSet=\\\"UTF-8\\\" data-next-head=\\\"\\\"/><meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1, maximum-scale=1\\\" data-next-head=\\\"\\\"/><title data-next-head=\\\"\\\">Build Station: Winter Challenge | Race Updates by Superteam Vietnam | Superteam Earn Listing</title><meta name=\\\"description\\\" content=\\\"Bounty on Superteam Earn | Superteam Vietnam is seeking freelancers and builders to work on Build Station: Winter Challenge | Race Updates\\\" data-next-head=\\\"\\\"/><link rel=\\\"canonical\\\" href=\\\"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:url\\\" content=\\\"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:title\\\" content=\\\"Build Station: Winter Challenge | Race Updates | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=Build+Station%3A+Winter+Challenge+%7C+Race+Updates&amp;reward=1000&amp;token=USDC&amp;sponsor=Superteam+Vietnam&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1784021655%2Fearn-sponsor%2Fp08gehc85azncmgt6ugs.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxRewardAsk=&amp;isSponsorVerified=true\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:title\\\" content=\\\"Build Station: Winter Challenge | Race Updates | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=Build+Station%3A+Winter+Challenge+%7C+Race+Updates&amp;reward=1000&amp;token=USDC&amp;sponsor=Superteam+Vietnam&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1784021655%2Fearn-sponsor%2Fp08gehc85azncmgt6ugs.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxR\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 25671,
+        "gen_ai.usage.output_tokens": 15,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 1000; deadline: 10 December 2026; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 137.968
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4922.284,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-build-station\", \"prize_usd\": 1000}",
+        "bounty_scout.score": 15.0
+      },
+      "status": "ok",
+      "duration_ms": 0.021
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5008.537,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 66251
+      },
+      "status": "ok",
+      "duration_ms": 93.297
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5105.299,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-tokenpocket\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 1365
+      },
+      "status": "ok",
+      "duration_ms": 1.804
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5188.269,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html><html data-theme=\\\"light\\\" lang=\\\"en\\\" data-dpl-id=\\\"dpl_GJjwXyWrgZJwJM8zT23opjheJow9\\\"><head><meta charSet=\\\"UTF-8\\\" data-next-head=\\\"\\\"/><meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1, maximum-scale=1\\\" data-next-head=\\\"\\\"/><title data-next-head=\\\"\\\">TokenPocket Holiday Creator Challenge \\ud83c\\udf81 by TokenPocket_TP | Superteam Earn Listing</title><meta name=\\\"description\\\" content=\\\"Bounty on Superteam Earn | TokenPocket_TP is seeking freelancers and builders to work on TokenPocket Holiday Creator Challenge \\ud83c\\udf81\\\" data-next-head=\\\"\\\"/><link rel=\\\"canonical\\\" href=\\\"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:url\\\" content=\\\"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:title\\\" content=\\\"TokenPocket Holiday Creator Challenge \\ud83c\\udf81 | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=TokenPocket+Holiday+Creator+Challenge+%F0%9F%8E%81&amp;reward=1000&amp;token=USDC&amp;sponsor=TokenPocket_TP&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1794991631%2Fearn-sponsor%2Fa2fszjofkp4aobdpxng8.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxRewardAsk=&amp;isSponsorVerified=false\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:title\\\" content=\\\"TokenPocket Holiday Creator Challenge \\ud83c\\udf81 | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=TokenPocket+Holiday+Creator+Challenge+%F0%9F%8E%81&amp;reward=1000&amp;token=USDC&amp;sponsor=TokenPocket_TP&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1794991631%2Fearn-sponsor%2Fa2fszjofkp4aobdpxng8.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxRewardAsk=&amp;isSponsorVerified=false\\\" data-next-he\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 23579,
+        "gen_ai.usage.output_tokens": 16,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 1000; deadline: January 4, 2027; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 212.455
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5401.265,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-tokenpocket\", \"prize_usd\": 1000}",
+        "bounty_scout.score": 15.0
+      },
+      "status": "ok",
+      "duration_ms": 3.242
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5404.875,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://twilio.devpost.com/\"}",
+        "http.response.status_code": 403,
+        "bounty_scout.bytes": 5355,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 16.999
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5422.276,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://twilio.devpost.com/\"}",
+        "http.response.status_code": 403,
+        "bounty_scout.bytes": 5355,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 0.39
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5423.338,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://cognizant-agenticweb.devpost.com/\"}",
+        "http.response.status_code": 0,
+        "bounty_scout.bytes": 65,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 1.061
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5511.922,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://cognizant-agenticweb.devpost.com/\"}",
+        "http.response.status_code": 0,
+        "bounty_scout.bytes": 65,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 0.259
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5512.492,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://dev.to/challenges/sentry-2026-12-02\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 93984
+      },
+      "status": "ok",
+      "duration_ms": 0.689
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5593.94,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-sentry\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 3020
+      },
+      "status": "ok",
+      "duration_ms": 104.973
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 5699.615,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>Sentry Agent Tracing Challenge - DEV Challenge - DEV Community</title>\\n    \\n  <link rel=\\\"canonical\\\" href=\\\"https://dev.to/challenges/sentry-2026-12-02\\\" />\\n  <meta name=\\\"description\\\" content=\\\"Sentry Agent Tracing Challenge - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"keywords\\\" content=\\\"software development, engineering, rails, javascript, ruby\\\">\\n\\n  <meta property=\\\"og:type\\\" content=\\\"article\\\" />\\n  <meta property=\\\"og:url\\\" content=\\\"https://dev.to/challenges/sentry-2026-12-02\\\" />\\n  <meta property=\\\"og:title\\\" content=\\\"Sentry Agent Tracing Challenge - DEV Challenge \\u2014 DEV Community\\\" />\\n  <meta property=\\\"og:image\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1313/97924d40-b573-4446-9488-744e65286199.png\\\">\\n  <meta property=\\\"og:description\\\" content=\\\"Sentry Agent Tracing Challenge\\\" />\\n  <meta property=\\\"og:site_name\\\" content=\\\"DEV Community\\\" />\\n\\n  <meta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\">\\n  <meta name=\\\"twitter:site\\\" content=\\\"@thepracticaldev\\\">\\n  <meta name=\\\"twitter:title\\\" content=\\\"Sentry Agent Tracing Challenge - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"twitter:description\\\" content=\\\"Sentry Agent Tracing Challenge\\\">\\n  <meta name=\\\"twitter:image:src\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1313/97924d40-b573-4446-9488-744e65286199.png\\\">\\n\\n      <meta name=\\\"last-updated\\\" content=\\\"2026-12-21 16:32:09 UTC\\\">\\n      <meta name=\\\"user-signed-in\\\" content=\\\"false\\\">\\n      <meta name=\\\"head-cached-at\\\" content=\\\"1797870729\\\">\\n      <meta name=\\\"environment\\\" content=\\\"production\\\">\\n      <link rel=\\\"stylesheet\\\" href=\\\"https://assets.dev.to/assets/minimal-128bd4f1a779b27c2a8cbaba6791db8aa16b5fd57f87e3959650655b67944a64.css\\\" media=\\\"all\\\" id=\\\"main-minimal-stylesheet\\\" />\\n<link rel=\\\"stylesheet\\\" href=\\\"https://assets.dev.to/assets/views-def883d4f1a76\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 26976,
+        "gen_ai.usage.output_tokens": 14,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 3000; deadline: December 9; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 690.029
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 6390.014,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-sentry\", \"prize_usd\": 3000}",
+        "bounty_scout.score": 35.0
+      },
+      "status": "ok",
+      "duration_ms": 0.011
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 6390.19,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://dev.to/challenges/presage-2026-12-09\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 99971
+      },
+      "status": "ok",
+      "duration_ms": 0.787
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 6391.137,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-presage\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 4000
+      },
+      "status": "ok",
+      "duration_ms": 110.979
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 6502.483,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge - DEV Community</title>\\n    \\n  <link rel=\\\"canonical\\\" href=\\\"https://dev.to/challenges/presage-2026-12-09\\\" />\\n  <meta name=\\\"description\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"keywords\\\" content=\\\"software development, engineering, rails, javascript, ruby\\\">\\n\\n  <meta property=\\\"og:type\\\" content=\\\"article\\\" />\\n  <meta property=\\\"og:url\\\" content=\\\"https://dev.to/challenges/presage-2026-12-09\\\" />\\n  <meta property=\\\"og:title\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge \\u2014 DEV Community\\\" />\\n  <meta property=\\\"og:image\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1314/1d694a07-30d9-4a8f-92d6-7572e94c4f4b.png\\\">\\n  <meta property=\\\"og:description\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two\\\" />\\n  <meta property=\\\"og:site_name\\\" content=\\\"DEV Community\\\" />\\n\\n  <meta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\">\\n  <meta name=\\\"twitter:site\\\" content=\\\"@thepracticaldev\\\">\\n  <meta name=\\\"twitter:title\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge \\u2014 DEV Community\\\">\\n  <meta name=\\\"twitter:description\\\" content=\\\"Presage SmartSpectra SDK Challenge: Round Two\\\">\\n  <meta name=\\\"twitter:image:src\\\" content=\\\"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1314/1d694a07-30d9-4a8f-92d6-7572e94c4f4b.png\\\">\\n\\n      <meta name=\\\"last-updated\\\" content=\\\"2026-12-21 17:21:16 UTC\\\">\\n      <meta name=\\\"user-signed-in\\\" content=\\\"false\\\">\\n      <meta name=\\\"head-cached-at\\\" content=\\\"1797873676\\\">\\n      <meta name=\\\"environment\\\" content=\\\"production\\\">\\n      <link rel=\\\"stylesheet\\\" href=\\\"https://assets.dev.to/assets/minimal-128bd4f1a779b27c2a8cbaba6791db8aa16b5fd57f87e3959650655b67944a64.css\\\" media=\\\"all\\\" id=\\\"main-minimal-\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 28406,
+        "gen_ai.usage.output_tokens": 14,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 3000; deadline: December 9; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 602.126
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7105.035,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-presage\", \"prize_usd\": 3000}",
+        "bounty_scout.score": 35.0
+      },
+      "status": "ok",
+      "duration_ms": 0.012
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7105.264,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 72384
+      },
+      "status": "ok",
+      "duration_ms": 7.473
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7113.08,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-build-station\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 690
+      },
+      "status": "ok",
+      "duration_ms": 170.074
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7283.675,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html><html data-theme=\\\"light\\\" lang=\\\"en\\\" data-dpl-id=\\\"dpl_GJjwXyWrgZJwJM8zT23opjheJow9\\\"><head><meta charSet=\\\"UTF-8\\\" data-next-head=\\\"\\\"/><meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1, maximum-scale=1\\\" data-next-head=\\\"\\\"/><title data-next-head=\\\"\\\">Build Station: Winter Challenge | Race Updates by Superteam Vietnam | Superteam Earn Listing</title><meta name=\\\"description\\\" content=\\\"Bounty on Superteam Earn | Superteam Vietnam is seeking freelancers and builders to work on Build Station: Winter Challenge | Race Updates\\\" data-next-head=\\\"\\\"/><link rel=\\\"canonical\\\" href=\\\"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:url\\\" content=\\\"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:title\\\" content=\\\"Build Station: Winter Challenge | Race Updates | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=Build+Station%3A+Winter+Challenge+%7C+Race+Updates&amp;reward=1000&amp;token=USDC&amp;sponsor=Superteam+Vietnam&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1784021655%2Fearn-sponsor%2Fp08gehc85azncmgt6ugs.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxRewardAsk=&amp;isSponsorVerified=true\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:title\\\" content=\\\"Build Station: Winter Challenge | Race Updates | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=Build+Station%3A+Winter+Challenge+%7C+Race+Updates&amp;reward=1000&amp;token=USDC&amp;sponsor=Superteam+Vietnam&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1784021655%2Fearn-sponsor%2Fp08gehc85azncmgt6ugs.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxR\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 25671,
+        "gen_ai.usage.output_tokens": 15,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 1000; deadline: 10 December 2026; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 422.911
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7706.958,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-build-station\", \"prize_usd\": 1000}",
+        "bounty_scout.score": 15.0
+      },
+      "status": "ok",
+      "duration_ms": 0.01
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7707.136,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 66251
+      },
+      "status": "ok",
+      "duration_ms": 0.605
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7708.015,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-tokenpocket\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 1365
+      },
+      "status": "ok",
+      "duration_ms": 90.274
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 7798.732,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\n\\n<!DOCTYPE html><html data-theme=\\\"light\\\" lang=\\\"en\\\" data-dpl-id=\\\"dpl_GJjwXyWrgZJwJM8zT23opjheJow9\\\"><head><meta charSet=\\\"UTF-8\\\" data-next-head=\\\"\\\"/><meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1, maximum-scale=1\\\" data-next-head=\\\"\\\"/><title data-next-head=\\\"\\\">TokenPocket Holiday Creator Challenge \\ud83c\\udf81 by TokenPocket_TP | Superteam Earn Listing</title><meta name=\\\"description\\\" content=\\\"Bounty on Superteam Earn | TokenPocket_TP is seeking freelancers and builders to work on TokenPocket Holiday Creator Challenge \\ud83c\\udf81\\\" data-next-head=\\\"\\\"/><link rel=\\\"canonical\\\" href=\\\"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:url\\\" content=\\\"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge/\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:title\\\" content=\\\"TokenPocket Holiday Creator Challenge \\ud83c\\udf81 | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta property=\\\"og:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=TokenPocket+Holiday+Creator+Challenge+%F0%9F%8E%81&amp;reward=1000&amp;token=USDC&amp;sponsor=TokenPocket_TP&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1794991631%2Fearn-sponsor%2Fa2fszjofkp4aobdpxng8.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxRewardAsk=&amp;isSponsorVerified=false\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:title\\\" content=\\\"TokenPocket Holiday Creator Challenge \\ud83c\\udf81 | Superteam Earn\\\" data-next-head=\\\"\\\"/><meta name=\\\"twitter:image\\\" content=\\\"https://superteam.fun/api/dynamic-og/listing/?title=TokenPocket+Holiday+Creator+Challenge+%F0%9F%8E%81&amp;reward=1000&amp;token=USDC&amp;sponsor=TokenPocket_TP&amp;logo=https%3A%2F%2Fres.cloudinary.com%2Fdgvnuwspr%2Fimage%2Fupload%2Fv1794991631%2Fearn-sponsor%2Fa2fszjofkp4aobdpxng8.webp&amp;type=bounty&amp;compensationType=fixed&amp;minRewardAsk=&amp;maxRewardAsk=&amp;isSponsorVerified=false\\\" data-next-he\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 23579,
+        "gen_ai.usage.output_tokens": 16,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 1000; deadline: January 4, 2027; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 194.491
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 8017.573,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-tokenpocket\", \"prize_usd\": 1000}",
+        "bounty_scout.score": 15.0
+      },
+      "status": "ok",
+      "duration_ms": 0.011
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 8017.787,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://twilio.devpost.com/\"}",
+        "http.response.status_code": 403,
+        "bounty_scout.bytes": 5355,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 0.357
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 8018.283,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://twilio.devpost.com/\"}",
+        "http.response.status_code": 403,
+        "bounty_scout.bytes": 5355,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 0.178
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 8018.595,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://cognizant-agenticweb.devpost.com/\"}",
+        "http.response.status_code": 0,
+        "bounty_scout.bytes": 65,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 0.119
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 8018.825,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://cognizant-agenticweb.devpost.com/\"}",
+        "http.response.status_code": 0,
+        "bounty_scout.bytes": 65,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 0.098
+    },
+    {
+      "name": "invoke_agent Bounty Scout",
+      "op": "gen_ai.invoke_agent",
+      "parent": null,
+      "start_offset_ms": 3797.811,
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.conversation.id": "bounty-scout-v1",
+        "bounty_scout.version": "v1",
+        "bounty_scout.listings": 6,
+        "bounty_scout.passes": 2
+      },
+      "status": "ok",
+      "duration_ms": 4217.974
+    }
+  ],
+  "ranked": [
+    {
+      "name": "DEV Sentry Agent Tracing Challenge",
+      "score": 35.0,
+      "summary": "Prize: 3000; deadline: December 9; verdict: worth entering.",
+      "prize_usd": 3000,
+      "deadline_text": "December 9"
+    },
+    {
+      "name": "DEV Presage SmartSpectra Challenge",
+      "score": 35.0,
+      "summary": "Prize: 3000; deadline: December 9; verdict: worth entering.",
+      "prize_usd": 3000,
+      "deadline_text": "December 9"
+    },
+    {
+      "name": "Superteam Build Station Winter Challenge",
+      "score": 15.0,
+      "summary": "Prize: 1000; deadline: 10 December 2026; verdict: worth entering.",
+      "prize_usd": 1000,
+      "deadline_text": "January 26, 2027"
+    },
+    {
+      "name": "Superteam TokenPocket Holiday Creator Challenge",
+      "score": 15.0,
+      "summary": "Prize: 1000; deadline: January 4, 2027; verdict: worth entering.",
+      "prize_usd": 1000,
+      "deadline_text": "January 08, 2027"
+    },
+    {
+      "name": "Devpost Twilio Voice AI Hackathon",
+      "score": 0.0,
+      "summary": "unreachable: HTTP 403"
+    },
+    {
+      "name": "Devpost Open Agentic Web Challenge",
+      "score": 0.0,
+      "summary": "unreachable: HTTP 0"
+    }
+  ]
+}

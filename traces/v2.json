@@ -1,0 +1,380 @@
+{
+  "version": "v2",
+  "model": "mock-extractive-v1",
+  "live": false,
+  "summary": {
+    "version": "v2",
+    "listings": 6,
+    "passes": 2,
+    "fetch_calls": 6,
+    "fetch_errors": 2,
+    "tool_calls": 14,
+    "broken_tool_calls": 2,
+    "broken_tools": [
+      "fetch_listing"
+    ],
+    "model_calls": 4,
+    "input_tokens_est": 1948,
+    "output_tokens_est": 60,
+    "model_latency_ms_total": 69.4,
+    "model_latency_ms_p95": 68.6,
+    "slowest_tool": "extract_fields 89.348 ms",
+    "wall_ms": 410.0
+  },
+  "spans": [
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4384.707,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://dev.to/challenges/sentry-2026-12-02\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 93984
+      },
+      "status": "ok",
+      "duration_ms": 0.86
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4389.41,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-sentry\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 3020
+      },
+      "status": "ok",
+      "duration_ms": 13.032
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4402.804,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\nTitle: Sentry Agent Tracing Challenge - DEV Challenge - DEV Community\\nDecember 9 to December 27\\n$3,000 in prizes across three winners.\\nDecember 09, 2026\\nDecember 27, 2026\\nWinners announced:\\nJanuary 07, 2027\\nSentry Agent Tracing Challenge Winner Badge\\nTop Prize\\nThree winners: $1000 USD each\\n+ Exclusive winner badge\\n, individually or as part of a team. Teams of up to four people are welcome: publish one post per team and list your teammates' DEV handles in it. Each person may be part of only one entry, and if more than one is submitted, only the first will be considered. Participants must be 18+.\\nDEV does not handle prize-splitting, so you will need to split all prizes amongst yourselves. Thank you for understanding!\\nParticipants need to be 18+ in order to participate.\\nIf I live in X, am I eligible to participate?\\nYour project sends agent traces to Sentry, including model calls, tool calls, and token usage, and your post uses those traces to show how the agent is set up, how it performs, and how you debugged it. Just naming Sentry or showing its logo doesn't count.\\nAnything deemed to be plagiarism will not be eligible for prizes. Incidental plagiarism may simply result in your disqualification from the challenge (regardless of the number of other valid submissions you have published). Egregious plagiarism will result in your suspension from DEV entirely. Any non-generic, non-trivial usage of prior work, including open source code must be credited in your submission.\\nNon-English submissions are eligible for a completion badge but not eligible for prizes due to the current limitations of our judges. We will not be judging on mastery of the English language, so please don't let this deter you from submitting if you are not a native English speaker! We hope to evolve this in the future to be more accommodating.\\nIn the event of a tie in scoring between judges, the judges will select the entr\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 634,
+        "gen_ai.usage.output_tokens": 14,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 3000; deadline: December 9; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 68.582
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4471.71,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-sentry\", \"prize_usd\": 3000}",
+        "bounty_scout.score": 35.0
+      },
+      "status": "ok",
+      "duration_ms": 0.012
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4472.143,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://dev.to/challenges/presage-2026-12-09\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 99971
+      },
+      "status": "ok",
+      "duration_ms": 0.806
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4473.187,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-presage\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 4000
+      },
+      "status": "ok",
+      "duration_ms": 24.328
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4497.826,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\nTitle: Presage SmartSpectra SDK Challenge: Round Two - DEV Challenge - DEV Community\\nDecember 9 to December 27\\n$3,000 in prizes across ten winners\\nWe'll select four overall winners and six prize category winners. Read on to learn more.\\nDecember 09, 2026 6:00 AM PT\\nDecember 27, 2026 11:59 PM PT\\nWinners announced:\\nJanuary 14, 2027\\nPresage SmartSpectra SDK Challenge: Round Two Winner Badge\\nWant another shot at a prize? Two prize categories are open to any submission that fits.\\nYou don't need to enter a prize category to be eligible for an overall winner spot.\\nIf you're entering one or both, note it in the Prize Categories section of the submission template.\\nsince prize category winners are drawn from a smaller pool of submissions, your odds of taking home a prize are meaningfully higher.\\nYour submission can be eligible for an overall winner spot and both prize categories at once, but each participant may only submit one entry, and each submission can win only once.\\nTop Prize\\nFour winners: $300 USD each\\n+ Exclusive winner badge\\nThree winners: $300 USD each\\n+ Exclusive winner badge\\nThree winners: $300 USD each\\n+ Exclusive winner badge\\n. Team submissions are not allowed, and participants must be 18+. November participants are welcome to enter again with a new project; reusing a November submission isn't allowed.\\nat checkout and enter PRESAGEDEV26. The total shows $0.00. Checkout may say \\\"Then $20.00 per month\\\", but no renewal is scheduled: your account returns to Free automatically after two billing months, with no charge. Redeem by January 4, 2027 at 11:59 PM UTC. Trouble redeeming? Email\\nDo I need to enter a prize category?\\nNo, you don't need to enter a prize category to be eligible for an overall winner spot. If your submission fits one, note it in the Prize Categories section of the submission template.\\nCan my submission qualify for more than one prize category?\\nYes, a single submission\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 839,
+        "gen_ai.usage.output_tokens": 14,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 3000; deadline: December 9; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 0.429
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4498.43,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"dev-presage\", \"prize_usd\": 3000}",
+        "bounty_scout.score": 35.0
+      },
+      "status": "ok",
+      "duration_ms": 0.01
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4498.743,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 72384
+      },
+      "status": "ok",
+      "duration_ms": 85.654
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4584.685,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-build-station\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 690
+      },
+      "status": "ok",
+      "duration_ms": 89.348
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4674.391,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\nTitle: Build Station: Winter Challenge | Race Updates by Superteam Vietnam | Superteam Earn Listing\\nPrizes\\nUSDC\\nTotal Prizes\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nWINNER ANNOUNCEMENT BY\\nJanuary 26, 2027\\n1,000 USDC \\u00b7 15 winners \\u00b7 Videos up to 2 minutes \\u00b7 Unlimited updates\\nSubmit your first video on Earn as soon as it\\u2019s ready. Keep one entry and add unlimited video updates before the deadline.\\n5 Standout Race Updates: 100 USDC each.\\n10 Builder Highlights: 50 USDC each.\\nTotal: 1,000 USDC across 15 winners.\\nKeep posts and supporting links accessible through the winner announcement. Only materials submitted before the deadline count.\\nOpens: 10 December 2026.\\nDeadline: 19 January 2027, 11:59 PM Vietnam time (UTC+7).\\nWinners announced by: 22 January 2027.\\nWINNER ANNOUNCEMENT BY\\nJanuary 26, 2027\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 177,
+        "gen_ai.usage.output_tokens": 16,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 1000; deadline: January 26, 2027; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 0.171
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4674.728,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-build-station\", \"prize_usd\": 1000}",
+        "bounty_scout.score": 15.0
+      },
+      "status": "ok",
+      "duration_ms": 0.009
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4675.008,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge\"}",
+        "http.response.status_code": 200,
+        "bounty_scout.bytes": 66251
+      },
+      "status": "ok",
+      "duration_ms": 0.48
+    },
+    {
+      "name": "execute_tool extract_fields",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4675.626,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "extract_fields",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-tokenpocket\"}",
+        "bounty_scout.prize_found": true,
+        "bounty_scout.useful_chars": 1365
+      },
+      "status": "ok",
+      "duration_ms": 22.181
+    },
+    {
+      "name": "chat mock-extractive-v1",
+      "op": "gen_ai.chat",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4698.136,
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "mock-extractive-v1",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"content\": \"Summarise this bounty listing: prize, deadline, eligibility, is it worth entering?\\nTitle: TokenPocket Holiday Creator Challenge \\ud83c\\udf81 by TokenPocket_TP | Superteam Earn Listing\\nPrizes\\nUSDC\\nTotal Prizes\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nUSDC\\nWINNER ANNOUNCEMENT BY\\nJanuary 08, 2027\\nSubmission deadline: January 4, 2027, at 23:59 (UTC+8)\\nWinner announcement: January 8, 2027, at 15:00 (UTC+8)\\nTokenPocket is hosting a creator challenge for the Christmas and New Year season. Publish an original post or video explaining TokenPocket\\u2019s transfer features for a chance to share a 1,000 USDC prize pool across 30 winners.\\nExplain eligible free transfers on Ethereum, BNB Chain, Polygon, and Base, and show how to claim and use the Daily Subsidy from the TRON transfer screen. Check the app for eligible tokens, quotas, and claim conditions.\\n3. Submit one entry on Superteam Earn before the deadline. Include all post links, account handles, views per post, combined views, and screenshots. Include creator analytics screenshots for YouTube and TikTok. Keep entries public through the winner announcement.\\nPrize Pool \\u2014 1,000 USDC | 30 Winners\\nViews count for 50%. We use the total verified organic views across submitted posts at the deadline.\\nEntries that copy tutorials, manipulate metrics, contain major factual errors, or omit required topics are also ineligible. Keep private keys and recovery phrases out of your content. Creators retain ownership, and TokenPocket may repost with credit.\\nWINNER ANNOUNCEMENT BY\\nJanuary 08, 2027\"}]",
+        "gen_ai.response.model": "mock-extractive-v1",
+        "gen_ai.usage.input_tokens": 298,
+        "gen_ai.usage.output_tokens": 16,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Prize: 1000; deadline: January 08, 2027; verdict: worth entering.\"}]"
+      },
+      "status": "ok",
+      "duration_ms": 0.205
+    },
+    {
+      "name": "execute_tool score_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4773.868,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "score_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"listing\": \"superteam-tokenpocket\", \"prize_usd\": 1000}",
+        "bounty_scout.score": 15.0
+      },
+      "status": "ok",
+      "duration_ms": 0.014
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4774.543,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://twilio.devpost.com/\"}",
+        "http.response.status_code": 403,
+        "bounty_scout.bytes": 5355,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 8.612
+    },
+    {
+      "name": "execute_tool fetch_listing",
+      "op": "gen_ai.execute_tool",
+      "parent": "invoke_agent Bounty Scout",
+      "start_offset_ms": 4783.531,
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_listing",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.tool.call.arguments": "{\"url\": \"https://cognizant-agenticweb.devpost.com/\"}",
+        "http.response.status_code": 0,
+        "bounty_scout.bytes": 65,
+        "error.type": "FetchError"
+      },
+      "status": "error",
+      "duration_ms": 7.067
+    },
+    {
+      "name": "invoke_agent Bounty Scout",
+      "op": "gen_ai.invoke_agent",
+      "parent": null,
+      "start_offset_ms": 4381.4,
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "Bounty Scout",
+        "gen_ai.conversation.id": "bounty-scout-v2",
+        "bounty_scout.version": "v2",
+        "bounty_scout.listings": 6,
+        "bounty_scout.passes": 2
+      },
+      "status": "ok",
+      "duration_ms": 406.61
+    }
+  ],
+  "ranked": [
+    {
+      "name": "DEV Sentry Agent Tracing Challenge",
+      "score": 35.0,
+      "summary": "Prize: 3000; deadline: December 9; verdict: worth entering.",
+      "prize_usd": 3000,
+      "deadline_text": "December 9"
+    },
+    {
+      "name": "DEV Presage SmartSpectra Challenge",
+      "score": 35.0,
+      "summary": "Prize: 3000; deadline: December 9; verdict: worth entering.",
+      "prize_usd": 3000,
+      "deadline_text": "December 9"
+    },
+    {
+      "name": "Superteam Build Station Winter Challenge",
+      "score": 15.0,
+      "summary": "Prize: 1000; deadline: January 26, 2027; verdict: worth entering.",
+      "prize_usd": 1000,
+      "deadline_text": "January 26, 2027"
+    },
+    {
+      "name": "Superteam TokenPocket Holiday Creator Challenge",
+      "score": 15.0,
+      "summary": "Prize: 1000; deadline: January 08, 2027; verdict: worth entering.",
+      "prize_usd": 1000,
+      "deadline_text": "January 08, 2027"
+    },
+    {
+      "name": "Devpost Twilio Voice AI Hackathon",
+      "score": 0.0,
+      "summary": "unreachable (cached): HTTP 403"
+    },
+    {
+      "name": "Devpost Open Agentic Web Challenge",
+      "score": 0.0,
+      "summary": "unreachable (cached): HTTP 0"
+    }
+  ]
+}
