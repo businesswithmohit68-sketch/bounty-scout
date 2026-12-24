@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sentry Agent Tracing Challenge - DEV Challenge - DEV Community</title>
+    
+  <link rel="canonical" href="https://dev.to/challenges/sentry-2026-12-02" />
+  <meta name="description" content="Sentry Agent Tracing Challenge - DEV Challenge — DEV Community">
+  <meta name="keywords" content="software development, engineering, rails, javascript, ruby">
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dev.to/challenges/sentry-2026-12-02" />
+  <meta property="og:title" content="Sentry Agent Tracing Challenge - DEV Challenge — DEV Community" />
+  <meta property="og:image" content="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1313/97924d40-b573-4446-9488-744e65286199.png">
+  <meta property="og:description" content="Sentry Agent Tracing Challenge" />
+  <meta property="og:site_name" content="DEV Community" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thepracticaldev">
+  <meta name="twitter:title" content="Sentry Agent Tracing Challenge - DEV Challenge — DEV Community">
+  <meta name="twitter:description" content="Sentry Agent Tracing Challenge">
+  <meta name="twitter:image:src" content="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/page/social_image/1313/97924d40-b573-4446-9488-744e65286199.png">
+
+      <meta name="last-updated" content="2026-12-21 16:32:09 UTC">
+      <meta name="user-signed-in" content="false">
+      <meta name="head-cached-at" content="1797870729">
+      <meta name="environment" content="production">
+      <link rel="stylesheet" href="https://assets.dev.to/assets/minimal-128bd4f1a779b27c2a8cbaba6791db8aa16b5fd57f87e3959650655b67944a64.css" media="all" id="main-minimal-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/views-def883d4f1a7660562865cb8f97b77899ba61f6ed1198a2ec9f8cfe71a00622e.css" media="all" id="main-views-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/crayons-76e90a9407d69b1b1059ea829812ac7c937248c211e98a1e4bc462844731302e.css" media="all" id="main-crayons-stylesheet" />
+      <script src="https://assets.dev.to/assets/base-a90359a87ef2c8c5327f9e1a47862295f161c35f4445f810b7a022b001fae180.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/application-eeba6473f532e44fade8e0541984a3cdd19e68e64ac3cac634472191b257238e.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/baseInitializers-6d4bec0bf282a0b285f12c2f9f09115f25baae75c651da1dc2ac40a14f4d6d44.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/baseTracking-64394b41ac32d2e14f94c15ec4d3de1515d5d93307c5382d598ddb38ad1ec50e.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/followButtons-219d0c6fc2a726868d6ad0f4396e6dcf217978b4f6f27a5ac9ee620a35bf1dd4.js" defer="defer"></script>
+        <script src="https://assets.dev.to/assets/commentsPage-fd7ddd41d1f79507290af2ee0c295be89b50d10646a4819883f1549deb5508d0.js" defer="defer" onerror="this.remove()"></script>
+      <meta name="search-script" content="https://assets.dev.to/assets/Search-b83dcd1f60b0331d79048dc3a8f000631613958ae2f420acf9132adaf9537e5c.js">
+      <meta name="mermaid-script" content="https://assets.dev.to/assets/mermaidRenderer-2799dd717da288d72e5de9448cc9c0f0495ad4e3277ba9b7c0911fd32a8efcf3.js">
+      <meta name="page-embed-sandbox-script" content="https://assets.dev.to/assets/pageEmbedSandbox-a1789154c5ea3c524092ea4e0676763ed5a0f32728a0287e7df20b0c2df34bb2.js">
+      <meta name="comment-textarea-script" content="https://assets.dev.to/assets/CommentTextArea/CommentTextArea-85084a1e6b29c233e27d8a220aec57d1033c7fec44c82ac01df2a8e174de7ed0.js">
+      <meta name="emoji-picker-script" content="https://assets.dev.to/assets/emojiPicker-f1ccf65e87a71a92846fea8c6168f7a7cc6b15a47fa7f77347d874934b72e073.js">
+      <meta name="window-modal-script" content="https://assets.dev.to/assets/windowModal-a3b005c20eb280b83233bff77ea741424aac29784da05a22302dd0a295ba8b75.js">
+      <meta name="postscribe-script" content="https://assets.dev.to/assets/postscribeLoader-0fb4b2f1a50549aa032b2e85f385f3478f02c82a18145e3ad3db17040c111fcf.js">
+      <meta name="media-playback-script" content="https://assets.dev.to/assets/mediaPlayback-6d76127a0e6b16ecd77f2c36cf798bcf7a427aff776bcd8045ca89e48f09d072.js">
+        <meta name="honeybadger-script" content="https://assets.dev.to/assets/honeybadgerClient-9c235f706e3a45735a156f19a2edb96b7fe30d1c805cc5da1af790e39c6ee1d5.js">
+      <meta name="comments-page-script" content="https://assets.dev.to/assets/commentsPage-fd7ddd41d1f79507290af2ee0c295be89b50d10646a4819883f1549deb5508d0.js">
+      <meta name="event-signup-buttons-script" content="https://assets.dev.to/assets/eventSignupButtons-aa0bfab9e1e4db2d813ecf94dd5af4148536532bc4406f0c581f0e86d03c6740.js">
+      <meta name="preact-runtime-script" content="https://assets.dev.to/assets/preactRuntime-e48bd49d9f5743c1a9e60b3f77263e3c3075109206abad022a47bd86240b9a33.js">
+      <meta name="apexcharts-runtime-script" content="https://assets.dev.to/assets/apexChartsRuntime-6eeb107f14768bd1e7410bbf54c6af1d0181628de838ab101f72eb2c42905470.js">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+      <link rel="icon" type="image/x-icon" href="https://media2.dev.to/dynamic/image/width=32,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" />
+      <link rel="apple-touch-icon" href="https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="152x152" href="https://media2.dev.to/dynamic/image/width=152,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="180x180" href="https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="167x167" href="https://media2.dev.to/dynamic/image/width=167,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link href="https://media2.dev.to/dynamic/image/width=192,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" rel="icon" sizes="192x192" />
+      <link href="https://media2.dev.to/dynamic/image/width=128,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" rel="icon" sizes="128x128" />
+      <meta name="apple-mobile-web-app-title" content="dev.to">
+      <meta name="application-name" content="dev.to">
+      <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+      <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+      <link rel="search" href="https://dev.to/open-search.xml" type="application/opensearchdescription+xml" title="DEV Community" />
+
+      <link rel="describedby" href="https://dev.to/llms.txt" type="text/plain" title="Guidance for AI agents" />
+
+      <meta property="forem:name" content="DEV Community" />
+      <meta property="forem:logo" content="https://media2.dev.to/dynamic/image/width=512,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" />
+      <meta property="forem:domain" content="dev.to" />
+    <style>
+body:has(.pageslug-aie) #topbar {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) and (pointer: coarse) {
+  /* Target WebKit/Blink specific behaviors */
+  @supports (-webkit-app-region: none) {
+    body:has(.pageslug-aie) .dc-page {
+      padding-top: 56px !important;
+    }
+  }
+}
+
+body:not(.hidden-shell) .pageslug-aie {
+    margin-top: -56px !important;
+}
+
+/* ==========================================================================
+   THE 418 CHALLENGE: THEME-AWARE RETRO EDITION
+   ========================================================================== */
+.articletag-418challenge {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif !important;
+  cursor: crosshair !important;
+}
+
+/* Destroy modern rounded corners and add brutal borders */
+.articletag-418challenge .crayons-card,
+.articletag-418challenge .crayons-article__main,
+.articletag-418challenge .crayons-article__header {
+  border-radius: 0 !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Typography specifics */
+.articletag-418challenge h1,
+.articletag-418challenge h2,
+.articletag-418challenge h3 {
+  text-transform: uppercase !important;
+}
+
+/* Fake <marquee> effect for the main article title */
+.articletag-418challenge h1.fs-3xl {
+  animation: retro-slide 5s linear infinite alternate;
+  overflow: visible;
+}
+
+/* Spin those avatars */
+.articletag-418challenge .crayons-article__header__meta img {
+  border-radius: 0 !important; 
+  animation: retro-spin 5s linear infinite;
+}
+
+/* Obnoxious tags */
+.articletag-418challenge .crayons-tag {
+  border-radius: 0 !important;
+  font-weight: 900 !important;
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+.articletag-418challenge .crayons-tag:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+/* --------------------------------------------------------------------------
+   2. LIGHT THEME (Windows 95 / Office 97 Vibes)
+   -------------------------------------------------------------------------- */
+body:not(.dark-theme) .articletag-418challenge {
+  background-color: #008080 !important; /* Win95 Teal Desktop */
+}
+
+body:not(.dark-theme) .articletag-418challenge .crayons-card,
+body:not(.dark-theme) .articletag-418challenge .crayons-article__main,
+body:not(.dark-theme) .articletag-418challenge .crayons-article__header {
+  background-color: #c0c0c0 !important; /* Classic dialog gray */
+  color: #000000 !important;
+  border: 4px outset #ffffff !important;
+  box-shadow: 8px 8px 0px #000000 !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge h1,
+body:not(.dark-theme) .articletag-418challenge h2,
+body:not(.dark-theme) .articletag-418challenge h3 {
+  color: #ff0000 !important;
+  text-shadow: 2px 2px 0px #ffff00 !important;
+  border-bottom: 3px dashed #0000ff !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge a,
+body:not(.dark-theme) .articletag-418challenge .crayons-link {
+  color: #0000ff !important; /* Standard unvisited blue */
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge a:hover,
+body:not(.dark-theme) .articletag-418challenge .crayons-link:hover {
+  background-color: #ffff00 !important;
+  color: #ff0000 !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge .crayons-tag {
+  background: #ffff00 !important;
+  color: #ff0000 !important;
+  border: 2px dotted #0000ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DARK THEME (1999 Hacker / Deep GeoCities Vibes)
+   -------------------------------------------------------------------------- */
+body.dark-theme .articletag-418challenge {
+  background-color: #000000 !important;
+  /* Dumb CSS: A scrolling, eye-bleeding neon green hacker grid with CRT scanlines */
+  background-image: 
+    linear-gradient(transparent 50%, rgba(0, 255, 0, 0.25) 50%), 
+    linear-gradient(90deg, rgba(0, 255, 0, 0.5) 1px, transparent 1px), 
+    linear-gradient(rgba(0, 255, 0, 0.5) 1px, transparent 1px) !important;
+  background-size: 100% 4px, 20px 20px, 20px 20px !important;
+  animation: retro-pan 60s linear infinite !important;
+}
+
+body.dark-theme .articletag-418challenge .crayons-card,
+body.dark-theme .articletag-418challenge .crayons-article__main,
+body.dark-theme .articletag-418challenge .crayons-article__header {
+  background-color: #111111 !important;
+  color: #00ff00 !important; /* Terminal Green */
+  border: 4px outset #555555 !important;
+  box-shadow: 8px 8px 0px #ff00ff !important; /* Hot pink shadow */
+}
+
+body.dark-theme .articletag-418challenge h1,
+body.dark-theme .articletag-418challenge h2,
+body.dark-theme .articletag-418challenge h3 {
+  color: #ff00ff !important; /* Magenta headers */
+  text-shadow: 2px 2px 0px #00ffff !important; /* Cyan shadow */
+  border-bottom: 3px dashed #00ff00 !important;
+}
+
+body.dark-theme .articletag-418challenge a,
+body.dark-theme .articletag-418challenge .crayons-link {
+  color: #00ffff !important; /* Cyan links */
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+body.dark-theme .articletag-418challenge a:hover,
+body.dark-theme .articletag-418challenge .crayons-link:hover {
+  background-color: #ff00ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .articletag-418challenge .crayons-tag {
+  background: #000000 !important;
+  color: #00ff00 !important;
+  border: 2px dotted #ff00ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes retro-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes retro-slide {
+  0% { transform: translateX(-2%); }
+  100% { transform: translateX(2%); }
+}
+
+@keyframes retro-pan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  /* Numbers must be multiples of the background-size (4px and 20px) to loop perfectly */
+  100% { background-position: 0 100px, 40px 40px, 40px 40px; }
+}
+
+/* --------------------------------------------------------------------------
+   5. BONUS: CAUTION TAPE REACTION BAR
+   -------------------------------------------------------------------------- */
+.articletag-418challenge .crayons-article-actions {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffff00,
+    #ffff00 10px,
+    #000000 10px,
+    #000000 20px
+  ) !important;
+  border: 4px solid #ff0000 !important;
+  border-radius: 0 !important;
+}
+
+.articletag-418challenge .crayons-article-actions button {
+  background:black;
+  color: #ff00ff !important;
+}
+
+.articletag-418challenge .crayons-article-actions .crayons-reaction__count {
+    color: #ff00ff !important;
+    font-weight: bold !important;
+}
+
+.articletag-418challenge .crayons-icon:not(.crayons-icon--default) * {
+    fill: #ffff00 !important;
+}
+
+.articletag-418challenge .c-embed .crayons-btn--primary {
+  color: #00ff00 !important;
+}
+
+.articletag-418challenge .popover-billboard {
+margin-bottom: 0 !important;
+}
+
+.crayons-story__contentpreview .ltag__link--embedded {
+margin-top: 0 !important;
+}
+
+.subscription-icon {
+    max-height: 16px !important;
+    display: inline-block !important;
+}
+
+@media screen and (min-width: 950px) {
+    .event-show-layout {
+        margin-top: 24px !important;
+    }
+}
+
+@media screen and (max-width: 949px) {
+    .event-show-layout {
+        padding: 11px !important;
+    }
+}
+
+
+</style>
+  </head>
+    <body
+      class="sans-serif-article-body default-header"
+      data-user-status="logged-out"
+      data-is-root-subforem="false"
+        data-subforem-id="1"
+      data-side-nav-visible="false"
+      data-community-name="DEV Community"
+      data-subscription-icon="https://assets.dev.to/assets/subscription-icon-805dfa7ac7dd660f07ed8d654877270825b07a92a03841aa99a1093bd00431b2.png"
+      data-community-leader-icon="https://assets.dev.to/assets/community-leader-icon-b72c9e74eff54916e5c46c962f47ba40c9f611a71f8b157511f9613f69c0001b.svg"
+      data-locale="en"
+        data-honeybadger-key="hbp_nqu4Y66HuEKlD6YRGssZuRQnPOjDm50J8Zkr"
+      data-deployed-at="2026-12-21T16:05:36Z"
+      data-latest-commit-id="a6b7e5f2c25eb80f1b2d7d85fbbf1979ce80ee3d"
+      data-cookie-banner-user-context="logged_out_only"
+      data-cookie-banner-platform-context="off"
+      data-algolia-id="PRSOBFP46H"
+      data-algolia-search-key="9aa7d31610cba78851c9b1f63776a9dd"
+      data-algolia-display="true"
+      data-dynamic-url-component="bmar11"
+      data-ga4-tracking-id="G-TYEM8Y3JN3"
+      data-global-feature-flags-enabled="data_update_scripts onboarding_newsletter_content schedule_articles moderator_role display_ad_tags replace_unicorn_with_jump_to_comments article_id_adjusted_weight cloudflare_preferred_for_hosted_images multiple_reactions subscriber_icon ab_experiment_feed_strategy use_stories_endpoint digest_subject_testing digest_results_count_testing consistent_rendering discover_and_following_tabs hero_billboard onboarding_drip_emails algolia_frontend hide_onboarding_task_card optimize_article_tag_query dev_core_user_sync personalized_email_digests customerio_email_delivery survey_drafts elevated_events_sidebar audience_segment_drafts post_sidebar_related challenge_schedule_cdp_push community_favorites"
+      data-style-fingerprint="98a848426d">
+      <script data-no-instant>
+        (function() {
+          const isEmbeddedFrame = window.frameElement || (function() { try { return window.self !== window.top; } catch (e) { return true; } })() || new URLSearchParams(window.location.search).get('mode') === 'embed';
+          if (navigator.userAgent === 'ForemWebView/1' || isEmbeddedFrame) {
+            document.body.classList.add("hidden-shell");
+          }
+          window.Forem = window.Forem || {};
+          window.Forem.revealBillboardPlacement = window.Forem.revealBillboardPlacement || function (placementArea) {
+            (window.Forem.queuedBillboardPlacementReveals = window.Forem.queuedBillboardPlacementReveals || []).push(placementArea);
+          };
+            if (new Date() > new Date("2026-02-04T09:00:00-05:00")) {
+              document.body.dataset.sideNavVisible = "false";
+            }
+        })();
+      </script>
+
+      <link rel="stylesheet" href="https://assets.dev.to/assets/minimal-128bd4f1a779b27c2a8cbaba6791db8aa16b5fd57f87e3959650655b67944a64.css" media="all" id="secondary-minimal-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/views-def883d4f1a7660562865cb8f97b77899ba61f6ed1198a2ec9f8cfe71a00622e.css" media="all" id="secondary-views-stylesheet" />
+<link rel="stylesheet" href="https://assets.dev.to/assets/crayons-76e90a9407d69b1b1059ea829812ac7c937248c211e98a1e4bc462844731302e.css" media="all" id="secondary-crayons-stylesheet" />
+      <div id="body-styles">
+        <style>
+          :root {
+            --accent-brand-lighter-rgb: 86, 105, 285;
+            --accent-brand-rgb: 64, 78, 211;
+            --accent-brand-darker-rgb: 51, 62, 169;
+          }
+        </style>
+      </div>
+      <div id="audiocontent" data-podcast="">
+        
+      </div>
+        <div class="navigation-progress" id="navigation-progress"></div>
+
+<header id="topbar" class="crayons-header topbar print-hidden">
+  <span id="route-change-target" tabindex="-1"></span>
+  <a href="#main-content" class="skip-content-link">Skip to content</a>
+  <div class="crayons-header__container">
+    <span class="inline-block m:hidden ">
+      <button class="c-btn c-btn--icon-alone js-hamburger-trigger mx-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ajqwo9u5ekf00t14o4fz0jsqfwg3r6g9" class="crayons-icon"><title id="ajqwo9u5ekf00t14o4fz0jsqfwg3r6g9">Navigation menu</title>
+    <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"></path>
+</svg>
+
+      </button>
+    </span>
+    <a href="/" class="site-logo" aria-label="DEV Community Home">
+    <img class="site-logo__img"
+         src="https://media2.dev.to/dynamic/image/quality=100/https://dev-to-uploads.s3.amazonaws.com/uploads/logos/resized_logo_UQww2soKuUsjaOGNB38o.png"
+         style="aspect-ratio: 10 / 8"
+         alt="DEV Community">
+</a>
+
+    <div class="crayons-header--search js-search-form" id="header-search">
+      <form accept-charset="UTF-8" method="get" action="/search" role="search">
+        <div class="crayons-fields crayons-fields--horizontal">
+          <div class="crayons-field flex-1 relative">
+            <input id="search-input" class="crayons-header--search-input crayons-textfield js-search-input" type="text" id="nav-search" name="q" placeholder="Search..." autocomplete="off" />
+            <button type="submit" aria-label="Search" class="c-btn c-btn--icon-alone absolute inset-px right-auto mt-0 py-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ahxsit4xhtpo5uc06mbiipthvqfdxh9l" aria-hidden="true" class="crayons-icon"><title id="ahxsit4xhtpo5uc06mbiipthvqfdxh9l">Search</title>
+    <path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0111 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 01-1.969 5.617zm-2.006-.742A6.977 6.977 0 0018 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 004.875-1.975l.15-.15z"></path>
+</svg>
+
+            </button>
+
+            <a class="crayons-header--search-brand-indicator" href="https://www.algolia.com/developers/?utm_source=devto&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+                Powered by Algolia
+                <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" width="24" height="24" viewBox="0 0 500 500.34" role="img" aria-labelledby="akunom47il71vh66a7qrlagldd7l8a18" aria-hidden="true" class="crayons-icon"><title id="akunom47il71vh66a7qrlagldd7l8a18">Search</title>
+  <defs></defs><path class="cls-1" d="M250,0C113.38,0,2,110.16,.03,246.32c-2,138.29,110.19,252.87,248.49,253.67,42.71,.25,83.85-10.2,120.38-30.05,3.56-1.93,4.11-6.83,1.08-9.52l-23.39-20.74c-4.75-4.22-11.52-5.41-17.37-2.92-25.5,10.85-53.21,16.39-81.76,16.04-111.75-1.37-202.04-94.35-200.26-206.1,1.76-110.33,92.06-199.55,202.8-199.55h202.83V407.68l-115.08-102.25c-3.72-3.31-9.43-2.66-12.43,1.31-18.47,24.46-48.56,39.67-81.98,37.36-46.36-3.2-83.92-40.52-87.4-86.86-4.15-55.28,39.65-101.58,94.07-101.58,49.21,0,89.74,37.88,93.97,86.01,.38,4.28,2.31,8.28,5.53,11.13l29.97,26.57c3.4,3.01,8.8,1.17,9.63-3.3,2.16-11.55,2.92-23.6,2.07-35.95-4.83-70.39-61.84-127.01-132.26-131.35-80.73-4.98-148.23,58.18-150.37,137.35-2.09,77.15,61.12,143.66,138.28,145.36,32.21,.71,62.07-9.42,86.2-26.97l150.36,133.29c6.45,5.71,16.62,1.14,16.62-7.48V9.49C500,4.25,495.75,0,490.51,0H250Z"></path>
+</svg>
+
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex items-center h-100 ml-auto">
+        <div class="flex" id="authentication-top-nav-actions">
+          <span class="hidden m:block">
+            <a href="/enter?signup_subforem=1" class="c-link c-link--block mr-2 whitespace-nowrap ml-auto" data-no-instant>
+              Log in
+            </a>
+          </span>
+
+          <a href="/enter?signup_subforem=1&amp;state=new-user" data-tracking-id="ca_top_nav" data-tracking-source="top_navbar" class="c-cta c-cta--branded whitespace-nowrap mr-2" data-no-instant>
+            Create account
+          </a>
+        </div>
+    </div>
+  </div>
+</header>
+
+<div class="hamburger">
+  <div class="hamburger__content">
+    <header class="hamburger__content__header">
+      <h2 class="fs-l fw-bold flex-1 break-word lh-tight">DEV Community</h2>
+
+      <button class="c-btn c-btn--icon-alone js-hamburger-trigger shrink-0" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="a8c4f0nsp0dinm5d5rpl2pbkiaqlt1il" aria-hidden="true" class="crayons-icon c-btn__icon"><title id="a8c4f0nsp0dinm5d5rpl2pbkiaqlt1il">Close</title><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636l4.95 4.95z"></path></svg>
+
+      </button>
+    </header>
+
+    <div class="p-2 js-navigation-links-container" id="authentication-hamburger-actions">
+    </div>
+  </div>
+  <div class="hamburger__overlay js-hamburger-trigger"></div>
+</div>
+        <div id="active-broadcast" class="broadcast-wrapper"></div>
+<div id="page-content" class="wrapper stories stories-show pageslug-challenges__SLASH__sentry-2026-12-02" data-current-page="stories-show" data-preact-runtime-src="https://assets.dev.to/assets/preactRuntime-e48bd49d9f5743c1a9e60b3f77263e3c3075109206abad022a47bd86240b9a33.js" data-apexcharts-runtime-src="https://assets.dev.to/assets/apexChartsRuntime-6eeb107f14768bd1e7410bbf54c6af1d0181628de838ab101f72eb2c42905470.js">
+  <div id="page-content-inner" data-internal-nav="false" data-viewable-id="1313" data-viewable-type="Page">
+    <div id="page-route-change" class="screen-reader-only" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main-content">
+    
+    <link data-no-instant id="pages-css" href="https://dev.to/page/assets_stylesheets_pages" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style id="transition-reset">
+  .notransition *,
+  .notransition *:before,
+  .notransition *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+</style>
+<div id="custom" class="twp notransition tw-text-base tw-leading-normal tw-text-black dark:tw-text-zinc-50"
+  data-no-instant>
+  <script>
+    // set tw dark theme when DEV dark theme detected
+    if (document.body.classList.contains('dark-theme')) {
+      document.getElementById('custom').classList.add('tw-dark')
+    }
+
+    function loadCss() {
+      const cssLink = document.getElementById('pages-css');
+      const customElement = document.getElementById('custom');
+      
+      // Hide the element initially
+      customElement.style.visibility = 'hidden';
+
+      // Check if the stylesheet is already loaded
+      if (cssLink.sheet) {
+        customElement.style.visibility = 'visible';
+        customElement.classList.remove('notransition');
+      } else {
+        // Add the load event listener
+        cssLink.addEventListener('load', function () {
+          customElement.style.visibility = 'visible';
+          customElement.classList.remove('notransition');
+        });
+
+        // Fallback to timeout
+        setTimeout(() => {
+          customElement.style.visibility = 'visible';
+          customElement.classList.remove('notransition');
+        }, 1000);
+      }
+    }
+
+    if (typeof InstantClick !== "undefined") {
+      InstantClick.on('change', () => {
+        loadCss();
+      });
+    } else {
+      loadCss();
+    }
+  </script>
+
+  
+<div class="tw-bg-white dark:tw-bg-black">
+  <div class="tw-container xl:tw-max-w-6xl tw-m-auto tw-space-y-6 tw-p-2 md:tw-p-5">
+    <div>
+  <style>
+  #custom .challenge-page {
+    --challenge-ink: #18181b;
+    --challenge-muted: #52525b;
+    --challenge-surface: #ffffff;
+    --challenge-soft: #fafafa;
+    --challenge-line: #d4d4d8;
+    --challenge-shadow: #18181b;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+    color: var(--challenge-ink);
+  }
+
+  #custom.tw-dark .challenge-page {
+    --challenge-ink: #fafafa;
+    --challenge-muted: #a1a1aa;
+    --challenge-surface: #18181b;
+    --challenge-soft: #18181b;
+    --challenge-line: #3f3f46;
+    --challenge-shadow: #52525b;
+  }
+
+  #custom .challenge-breadcrumb {
+    padding-top: 0.25rem;
+    background: transparent;
+  }
+
+  #custom .challenge-breadcrumb__items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--challenge-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  #custom .challenge-breadcrumb a {
+    color: var(--challenge-muted);
+    text-decoration: none;
+  }
+
+  #custom .challenge-breadcrumb a:hover,
+  #custom .challenge-breadcrumb a:focus {
+    color: #3b49df;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  #custom .challenge-breadcrumb__current {
+    color: var(--challenge-ink);
+  }
+
+  #custom .challenge-hero {
+    overflow: hidden;
+    width: 100%;
+    border: 2px solid var(--challenge-ink);
+    border-radius: 1rem;
+    background: var(--challenge-surface);
+    box-shadow: 6px 6px 0 var(--challenge-shadow);
+  }
+
+  #custom .challenge-hero img {
+    width: 100%;
+  }
+
+  #custom .challenge-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    background: transparent;
+  }
+
+  #custom .challenge-overview__main {
+    min-width: 0;
+  }
+
+  #custom .challenge-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  #custom .challenge-title-row h1 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  #custom .challenge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  #custom .challenge-subtitle {
+    max-width: 42rem;
+    margin: 1.25rem 0 0;
+    color: var(--challenge-muted);
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 1.5;
+  }
+
+  #custom .challenge-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  #custom .challenge-status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--challenge-line);
+    border-radius: 999px;
+    background: var(--challenge-soft);
+    font-size: 0.9rem;
+  }
+
+  #custom .challenge-description {
+    min-width: 0;
+    max-width: 48rem;
+    margin-top: 2rem;
+    overflow-wrap: anywhere;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  #custom .challenge-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 1.5rem;
+    border: 2px solid var(--challenge-ink);
+    border-radius: 1rem;
+    background: var(--challenge-soft);
+    box-shadow: 4px 4px 0 var(--challenge-shadow);
+  }
+
+  #custom .challenge-sidebar__section + .challenge-sidebar__section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--challenge-line);
+  }
+
+  #custom .challenge-sidebar h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  #custom .challenge-sidebar ul {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+  }
+
+  #custom .challenge-sidebar li {
+    line-height: 1.45;
+  }
+
+  #custom .challenge-sidebar__badges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  #custom .challenge-sidebar__badges figure {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  #custom .challenge-sidebar__badges img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+
+  #custom .challenge-sidebar__badges figcaption {
+    color: var(--challenge-muted);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  #custom .challenge-content-section {
+    width: 100%;
+    padding-top: clamp(1.75rem, 4vw, 2.5rem);
+    border-top: 2px solid var(--challenge-line);
+    background: transparent;
+  }
+
+  #custom .challenge-content-section > h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  #custom .challenge-panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--challenge-line);
+    border-radius: 1rem;
+    background: var(--challenge-soft);
+  }
+
+  #custom .challenge-panel + .challenge-panel {
+    margin-top: 1rem;
+  }
+
+  #custom .challenge-prompt,
+  #custom .challenge-split-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  #custom .challenge-panel h3 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  #custom .challenge-panel__aside {
+    min-width: 0;
+    padding-left: clamp(1.5rem, 3vw, 2rem);
+    border-left: 1px solid var(--challenge-line);
+  }
+
+  #custom .challenge-panel__aside h4 {
+    margin: 0 0 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  #custom .challenge-panel__aside ul {
+    list-style: disc;
+    margin: 0 0 1.5rem 1.25rem;
+  }
+
+  #custom .challenge-panel__aside li + li {
+    margin-top: 0.3rem;
+  }
+
+  #custom .challenge-panel__prize + .challenge-panel__prize {
+    margin-top: 1.5rem;
+  }
+
+  /* A sponsor logo above a prompt's prizes, such as the provider of credit prizes. */
+  #custom .challenge-panel__prizes-logo {
+    display: block;
+    width: 100%;
+    max-width: 10rem;
+    height: auto;
+    margin: 0 0 1rem;
+  }
+
+  #custom .challenge-copy {
+    max-width: 52rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  /* Opt-in content components.  Pages use them by class name in their description or
+     data, so challenges that don't are unaffected. */
+
+  /* A callout card, in the sidebar's style. */
+  #custom .challenge-callout {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--challenge-ink);
+    border-radius: 1rem;
+    background: var(--challenge-soft);
+    box-shadow: 4px 4px 0 var(--challenge-shadow);
+  }
+
+  #custom .challenge-callout p {
+    margin: 0;
+  }
+
+  /* A Hacktoberfest-branded card, in hacktoberfest.com's colours and button style
+     (hacktoberfest-2026-frontend/src/styles/tokens.js, components/Button.js). */
+  #custom .challenge-hf-card {
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 2px solid #10201d;
+    border-radius: 1rem;
+    color: #f7f7f2;
+    background: #3d5f58;
+    box-shadow: 4px 4px 0 #10201d;
+  }
+
+  #custom .challenge-hf-card p {
+    margin: 0;
+    color: #f7f7f2;
+  }
+
+  #custom .challenge-hf-card a:not(.challenge-hf-button) {
+    color: #f5b726;
+    text-decoration: underline;
+  }
+
+  #custom .challenge-hf-card__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem !important;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #custom .challenge-hf-card__pixels {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  #custom .challenge-hf-card__pixels span {
+    width: 9px;
+    height: 9px;
+    background: #f5b726;
+  }
+
+  #custom .challenge-hf-card__pixels span:nth-child(2) {
+    background: #8bb2de;
+  }
+
+  #custom .challenge-hf-card__pixels span:nth-child(3) {
+    background: #e97b77;
+  }
+
+  #custom .challenge-hf-card__lede {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  #custom .challenge-hf-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  #custom .challenge-hf-card__chip {
+    display: inline-flex;
+    align-items: center;
+    height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: 0.5rem;
+    background: #f7f7f2;
+  }
+
+  /* The description's image rule adds vertical margins; logos need none. */
+  #custom .challenge-hf-card__chip img {
+    display: block;
+    max-width: none;
+    margin: 0;
+  }
+
+  #custom .challenge-hf-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.1rem;
+  }
+
+  #custom .challenge-hf-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 20px;
+    border: 2px solid #10201d;
+    color: #10201d;
+    background: #e97b77;
+    box-shadow: 5px 5px 0 #671912;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  #custom .challenge-hf-button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #671912;
+  }
+
+  #custom .challenge-hf-button--secondary {
+    border-color: rgba(255, 255, 255, 0.72);
+    color: #f7f7f2;
+    background: transparent;
+    box-shadow: 5px 5px 0 #2e4742;
+  }
+
+  #custom .challenge-hf-button--secondary:hover {
+    color: #10201d;
+    background: #f7f7f2;
+    box-shadow: 3px 3px 0 #2e4742;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #custom .challenge-hf-button {
+      transition: none;
+    }
+  }
+
+  /* Challenge hubs (a landing page for a series of challenges, e.g. /challenges/hf26). */
+  /* Hub prompt panel: no prize box, so the judging criteria sit in a compact card
+     centred in the column instead of leaving it half empty. */
+  #custom .challenge-prompt--hub {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  }
+
+  #custom .challenge-prompt--hub .challenge-panel__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: clamp(1.5rem, 3vw, 2rem);
+    border-left: 0;
+  }
+
+  #custom .challenge-prompt--hub .challenge-panel__aside > div {
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 2px solid var(--challenge-ink);
+    border-radius: 1rem;
+    background: var(--challenge-surface);
+    box-shadow: 4px 4px 0 var(--challenge-shadow);
+  }
+
+  #custom .challenge-prompt--hub .challenge-panel__aside ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: hub-criteria;
+  }
+
+  #custom .challenge-prompt--hub .challenge-panel__aside li {
+    display: flex;
+    gap: 0.6rem;
+    line-height: 1.35;
+    counter-increment: hub-criteria;
+  }
+
+  #custom .challenge-prompt--hub .challenge-panel__aside li + li {
+    margin-top: 0.6rem;
+  }
+
+  #custom .challenge-prompt--hub .challenge-panel__aside li::before {
+    content: counter(hub-criteria);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    color: #10201d;
+    background: #f5b726;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  #custom .challenge-hub-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.75rem;
+    color: var(--challenge-muted);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #custom .challenge-hub-follow-row {
+    margin: 0.75rem 0 0;
+  }
+
+  #custom .challenge-hub-follow {
+    color: var(--challenge-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  #custom .challenge-hub-schedule {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #custom .challenge-hub-schedule > li {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+  }
+
+  #custom .challenge-hub-card {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 2px solid var(--challenge-ink);
+    border-radius: 1rem;
+    color: var(--challenge-ink);
+    background: var(--challenge-soft);
+    box-shadow: 4px 4px 0 var(--challenge-shadow);
+    text-decoration: none;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  #custom .challenge-hub-card:hover,
+  #custom .challenge-hub-card:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--challenge-shadow);
+  }
+
+  #custom .challenge-hub-card--live {
+    color: #f7f7f2;
+    background: #3d5f58;
+  }
+
+  #custom .challenge-hub-card--closed {
+    opacity: 0.7;
+  }
+
+  #custom .challenge-hub-card__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  #custom .challenge-hub-card__label {
+    font-weight: 800;
+  }
+
+  #custom .challenge-hub-status {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #10201d;
+    background: #e4e4e7;
+  }
+
+  #custom .challenge-hub-status--live {
+    background: #f5b726;
+  }
+
+  #custom .challenge-hub-status--upcoming {
+    background: #d7e5f4;
+  }
+
+  #custom .challenge-hub-card__theme {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  #custom .challenge-hub-card__theme--tbd {
+    font-style: italic;
+    opacity: 0.75;
+  }
+
+  #custom .challenge-hub-card__dates {
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  #custom .challenge-hub-card__winners {
+    margin-top: -0.25rem;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  #custom .challenge-hub-card__nowrap {
+    display: block;
+    white-space: nowrap;
+  }
+
+  #custom .challenge-hub-card__cta {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 63.99rem) {
+    #custom .challenge-hub-schedule {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    #custom .challenge-hub-schedule {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #custom .challenge-hub-card {
+      transition: none;
+    }
+  }
+
+  /* A compact schedule table that keeps dates on one line. */
+  #custom .challenge-schedule-wrap {
+    overflow-x: auto;
+    margin: 0 0 1rem;
+  }
+
+  #custom .challenge-schedule {
+    width: 100%;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  #custom .challenge-schedule th,
+  #custom .challenge-schedule td {
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  #custom .challenge-schedule th,
+  #custom .challenge-schedule td {
+    white-space: nowrap;
+  }
+
+  #custom .challenge-schedule__tbd {
+    color: var(--challenge-muted);
+    font-style: italic;
+  }
+
+  /* A two-column list of links. */
+  #custom .challenge-link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 2rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A heading that groups prize categories, with a one-line prize summary. */
+  #custom .challenge-prize-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0 0 0.75rem;
+  }
+
+  #custom .challenge-panel + .challenge-prize-group {
+    margin-top: 2rem;
+  }
+
+  #custom .challenge-prize-group h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  #custom .challenge-prize-group p {
+    margin: 0;
+    color: var(--challenge-muted);
+  }
+
+  #custom .challenge-prize-categories-note {
+    margin: 1rem 0 0;
+    color: var(--challenge-muted);
+    font-style: italic;
+  }
+
+  /* Prize category panels with a partner logo tile on the left (Hacktoberfest 2026),
+     styled like the hacktoberfest.com sponsor wall. */
+  #custom .challenge-prize-category {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 12rem);
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  #custom .challenge-prize-category + .challenge-prize-category {
+    margin-top: 0.75rem;
+  }
+
+  #custom .challenge-prize-category__main {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  #custom .challenge-prize-category__logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 6.5rem;
+    padding: 0.75rem;
+    border: 2px solid #1b1b1b;
+    border-radius: 1rem;
+    background: #f7f6f1;
+  }
+
+  #custom .challenge-prize-category__logos img {
+    display: block;
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  #custom .challenge-prize-category h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  #custom .challenge-prize-category p {
+    margin: 0;
+  }
+
+  #custom .challenge-prize-category .challenge-panel__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 1.25rem;
+  }
+
+  #custom .challenge-prize-category .challenge-panel__aside h4 {
+    margin-bottom: 0.35rem;
+  }
+
+  #custom .challenge-sponsor-card {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border-left: 0.5rem solid #3b49df;
+    border-radius: 0.75rem;
+    background: var(--challenge-soft);
+  }
+
+  #custom .challenge-sponsor-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  #custom .challenge-sponsor-card .content {
+    line-height: 1.55;
+  }
+
+  #custom .faq-content {
+    max-width: none;
+  }
+
+  #custom .faq-content:not(.faq-content--enhanced) > h3 {
+    margin: 2.25rem 0 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--challenge-line);
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  #custom .faq-content:not(.faq-content--enhanced) > h3:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  #custom .faq-content:not(.faq-content--enhanced) > h4 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  #custom .faq-content--enhanced {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #custom .faq-group {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.32fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding: 2rem 0;
+    border-top: 1px solid var(--challenge-line);
+  }
+
+  #custom .faq-group:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  #custom .faq-group--uncategorized {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #custom .faq-group__title {
+    margin: 0.15rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  #custom .faq-group__items {
+    min-width: 0;
+  }
+
+  #custom .faq-item {
+    border-top: 1px solid var(--challenge-line);
+  }
+
+  #custom .faq-item:first-of-type {
+    border-top: 0;
+  }
+
+  #custom .faq-item summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  #custom .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #custom .faq-item summary:focus-visible {
+    border-radius: 0.25rem;
+    outline: 3px solid #3b49df;
+    outline-offset: 0.2rem;
+  }
+
+  #custom .faq-item summary h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+
+  #custom .faq-item summary::after {
+    content: "";
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--challenge-line);
+    border-radius: 50%;
+    background:
+      linear-gradient(currentColor, currentColor) center / 0.75rem 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 0.75rem no-repeat;
+    color: var(--challenge-muted);
+    transition: transform 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  #custom .faq-item summary:hover::after,
+  #custom .faq-item summary:focus-visible::after {
+    border-color: #3b49df;
+    color: #3b49df;
+  }
+
+  #custom .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  #custom .faq-item__answer {
+    max-width: 46rem;
+    padding: 0 3rem 1.25rem 0;
+    color: var(--challenge-muted);
+    line-height: 1.55;
+  }
+
+  #custom .faq-item__answer > :first-child {
+    margin-top: 0;
+  }
+
+  #custom .faq-item__answer > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #custom .faq-item summary::after {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    #custom .challenge-overview,
+    #custom .challenge-prompt,
+    #custom .challenge-split-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #custom .challenge-panel__aside {
+      padding-top: 1.5rem;
+      padding-left: 0;
+      border-top: 1px solid var(--challenge-line);
+      border-left: 0;
+    }
+
+    #custom .challenge-prize-category .challenge-panel__aside {
+      padding-top: 0.75rem;
+      padding-left: 0;
+    }
+
+    #custom .challenge-prompt--hub {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #custom .challenge-prompt--hub .challenge-panel__aside {
+      padding-top: 0;
+      padding-left: 0;
+      border-top: 0;
+    }
+
+    #custom .challenge-prize-category__main {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    #custom .faq-group {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    #custom .challenge-schedule th,
+    #custom .challenge-schedule td {
+      padding: 0.45rem 0.5rem;
+    }
+
+    #custom .challenge-schedule td:nth-child(2) {
+      white-space: normal;
+    }
+
+    #custom .challenge-link-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #custom .challenge-prize-category__main {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    #custom .challenge-prize-category__logos {
+      height: 5.5rem;
+    }
+  }
+
+  @media (max-width: 29.99rem) {
+    #custom .challenge-title-row h1 {
+      max-width: 100%;
+    }
+
+    #custom .challenge-actions,
+    #custom .challenge-actions > * {
+      width: 100%;
+    }
+
+    #custom .challenge-actions a,
+    #custom .challenge-actions button {
+      justify-content: center;
+      text-align: center;
+    }
+
+    #custom .faq-item__answer {
+      padding-right: 0;
+    }
+  }
+</style>
+
+<div x-data="challenge('Mon Dec 28 2026 07:59:59 GMT+0000 (Coordinated Universal Time)', 'Live')" class="challenge-page">
+  
+  <section class="challenge-breadcrumb">
+    <nav aria-label="Breadcrumbs">
+      <div class="challenge-breadcrumb__items">
+        <a href="/challenges">
+          Challenges
+        </a>
+        <span aria-hidden="true">→</span>
+        <span class="challenge-breadcrumb__current">
+          Sentry Agent Tracing Challenge
+        </span>
+      </div>
+    </nav>
+  </section>
+  
+  <section class="challenge-hero">
+    <img class="tw-block tw-w-full dark:tw-hidden tw-aspect-[512/215] tw-object-cover"
+      src="https://media2.dev.to/dynamic/image/width=1300/https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/evtn21egv0glh9qy9yiq.png" alt="Sentry Agent Tracing Challenge">
+    <img class="tw-w-full tw-hidden dark:tw-block tw-aspect-[512/215] tw-object-cover"
+      src="https://media2.dev.to/dynamic/image/width=1300/https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/evtn21egv0glh9qy9yiq.png" alt="Sentry Agent Tracing Challenge">
+  </section>
+  
+  
+  
+  <section class="challenge-overview">
+    
+    <div class="challenge-overview__main" x-data="following()">
+      
+      <div>
+        
+        <div class="challenge-title-row">
+          <h1>
+            Sentry Agent Tracing Challenge
+          </h1>
+          <div class="challenge-actions">
+            
+            
+              <button type="button"
+                      data-event-signup-button="true"
+                      data-event-name-slug="challenges"
+                      data-event-variation-slug="sentry-2026-12-02"
+                      data-signup-confirm-message="Are you sure you want to cancel your interest?"
+                      data-signed-up-class="crayons-btn--outlined"
+                      data-unsigned-up-class="crayons-btn--primary"
+                      class="crayons-btn crayons-btn--primary tw-border tw-border-solid tw-border-dolphin tw-bg-dolphin hover:tw-bg-dolphin-dark tw-text-white tw-font-medium tw-text-md tw-p-3 tw-rounded-lg tw-ease-in-out tw-duration-300 tw-inline-flex tw-items-center tw-justify-center tw-gap-2 tw-min-w-[150px]">
+                      
+                
+                <template data-signed-up-html>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                    <polyline points="9 11 12 14 22 4"></polyline>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  Signed Up
+                </template>
+                
+                <template data-unsigned-up-html>
+                  Sign Up
+                </template>
+                
+                Sign Up
+              </button>
+            
+            
+              
+              <a href="/t/sentrychallenge" class="tw-font-semibold tw-text-dolphin hover:tw-text-dolphin-dark tw-ease-in-out tw-duration-300 ">
+  View Entries
+  <svg class="tw-inline tw-w-4" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15.171 9.49897L0.498914 9.49891L0.500003 7.5L9.08455 7.49892L15.1703 7.49857L9.80686 2.13517L11.2211 0.720952L18.9992 8.49913L11.2211 16.2773L9.80686 14.8631L15.171 9.49897Z" fill="currentColor"></path>
+    </svg>
+</a>
+            
+            
+          </div>
+        </div>
+        
+        <div x-show="showAuthError" x-transition 
+             class="tw-bg-zinc-100 tw-border tw-border-zinc-300 tw-text-zinc-800 dark:tw-bg-zinc-800 dark:tw-border-zinc-600 dark:tw-text-zinc-200 tw-px-4 tw-py-3 tw-rounded-md tw-flex tw-items-center tw-justify-between">
+          <div class="tw-flex tw-items-center tw-gap-2">
+            <svg class="tw-w-5 tw-h-5 tw-flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="tw-text-sm tw-font-medium">
+              Please <a href="/enter?state=new-user" class="tw-underline tw-font-semibold hover:tw-text-zinc-900 dark:hover:tw-text-zinc-100">sign in</a> to follow this challenge
+            </span>
+          </div>
+          <button type="button" @click="showAuthError = false" class="tw-text-zinc-600 dark:tw-text-zinc-400 hover:tw-text-zinc-800 dark:hover:tw-text-zinc-200" aria-label="Close alert">
+            <svg class="tw-w-4 tw-h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="challenge-subtitle"></p>
+        
+      </div>
+      
+      
+      <div class="challenge-status-row">
+        <div class="challenge-status">
+          <span class="tw-text-black dark:tw-text-zinc-50 tw-font-bold tw-mr-1 tw-text-nowrap">Challenge Status:</span>
+          <svg x-show="!ended" class="tw-inline-block tw-w-2.5 tw-ml-1.5 tw-mr-1 tw-text-[#0eb302]" viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="currentColor" ></circle>
+          </svg>
+          <svg x-show="ended" class="tw-inline-block tw-w-2.5 tw-ml-1.5 tw-mr-1 tw-text-[#0eb302]" viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#b3b5b3" ></circle>
+          </svg>
+          <span x-show="!ended" class="tw-text-black dark:tw-text-zinc-50 tw-italic">Live</span>
+          <span x-cloak x-show="ended" class="tw-text-black dark:tw-text-zinc-50 tw-italic">Ended</span>
+        </div>
+        
+      </div>
+      
+      
+      
+      <div class="content challenge-description">
+        <p>We're thrilled to once again partner with Sentry for our newest challenge!</p>
+<p>The <strong>Sentry Agent Tracing Challenge</strong> runs <strong>December 9 to December 27</strong>. Pick an AI agent, trace it with Sentry Agent Tracing, and write about what the traces showed. <strong>$3,000 in prizes across three winners.</strong></p>
+<p>Read on to learn more.</p>
+
+      </div>
+      
+      
+    </div>
+    
+    <aside class="challenge-sidebar" aria-label="Challenge details">
+      
+      <div class="challenge-sidebar__section">
+        <h2>Key Dates</h2>
+        <ul class="tw-space-y-0.5">
+          <li><span class="tw-text-black dark:tw-text-zinc-50 tw-font-bold">Contest start:</span>
+            <span class="tw-italic">
+              December 09, 2026
+            </span>
+          </li>
+          <li><span class="tw-text-black dark:tw-text-zinc-50 tw-font-bold">Submissions due:</span>
+            <span class="tw-italic">December 27, 2026</span>
+          </li>
+          
+          <li><span class="tw-text-black dark:tw-text-zinc-50 tw-font-bold">Winners announced:</span>
+            <span class="tw-italic">January 07, 2027</span>
+          </li>
+          
+        </ul>
+      </div>
+      
+      
+      <div class="challenge-sidebar__section">
+      <h2>Badge Rewards</h2>
+      <div class="challenge-sidebar__badges">
+        
+        <figure>
+          <img src="https://media2.dev.to/dynamic/image/width=300/https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/qrrjdfq9iwgljcyzv4bn.png" alt="Sentry Agent Tracing Challenge Winner Badge">
+          <figcaption class="tw-text-black dark:tw-text-zinc-50 tw-text-wrap tw-text-sm tw-text-center">
+            Sentry Agent Tracing Challenge Winner Badge</figcaption>
+        </figure>
+        
+        <figure>
+          <img src="https://media2.dev.to/dynamic/image/width=300/https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/ntmd0zolvjb9vi8tl07g.png" alt="Sentry Agent Tracing Challenge Completion Badge">
+          <figcaption class="tw-text-black dark:tw-text-zinc-50 tw-text-wrap tw-text-sm tw-text-center">
+            Sentry Agent Tracing Challenge Completion Badge</figcaption>
+        </figure>
+        
+      </div>
+      </div>
+      
+      
+      <div class="challenge-sidebar__section">
+        <h2>Find Out More</h2>
+        <p class="tw-text-black dark:tw-text-zinc-50 tw-text-wrap">Ask questions and share your ideas on the
+          Sentry Agent Tracing Challenge Launch Post.</p>
+  
+        <a href="https://dev.to/devteam/join-the-sentry-agent-tracing-challenge-3000-in-prizes-across-three-winners-45a4" class="tw-font-semibold tw-text-dolphin hover:tw-text-dolphin-dark tw-ease-in-out tw-duration-300 tw-inline-block">
+  View Launch Post
+  <svg class="tw-inline tw-w-4" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15.171 9.49897L0.498914 9.49891L0.500003 7.5L9.08455 7.49892L15.1703 7.49857L9.80686 2.13517L11.2211 0.720952L18.9992 8.49913L11.2211 16.2773L9.80686 14.8631L15.171 9.49897Z" fill="currentColor"></path>
+    </svg>
+</a>
+      </div>
+      
+    </aside>
+  </section>
+
+  
+  
+
+  
+  
+
+
+  
+  <section class="challenge-content-section">
+    <div class="challenge-sponsor-card">
+      <h2>Sponsored by Sentry</h2>
+      <div class="content tw-text-zinc-700 dark:tw-text-zinc-300"><p>Sentry is application monitoring for developers who'd rather fix bugs than hunt for them. Track issues and regressions across your stack, then use AI-powered debugging, session replays, and traces to get to the root cause, fast.</p>
+</div>
+      
+        <div class="tw-mt-4">
+          <a href="https://sentry.io/?utm_source=dev.to&utm_medium=challenge&utm_campaign=dev-challenge" 
+             target="_blank" rel="noopener"
+             class="tw-inline-flex tw-items-center tw-text-dolphin hover:tw-text-dolphin-dark tw-font-medium">
+            Learn More →
+          </a>
+        </div>
+      
+    </div>
+  </section>
+
+
+
+
+  
+  
+  
+  
+  
+  
+  <section id="prompts" class="challenge-content-section">
+    <h2>
+      Challenge Prompt
+    </h2>
+    
+    <div class="challenge-panel challenge-prompt">
+      <div>
+        <h3>
+          Debug Your Agent with Sentry
+        </h3>
+        
+        <div class="content">
+          <p>Pick an AI agent, <strong>trace it with Sentry Agent Tracing, and write about what the traces showed.</strong></p>
+<p>The post covers:</p>
+<ul>
+<li>How the agent performs (latency, tokens, cost)</li>
+<li>What went wrong</li>
+<li>How you fixed it</li>
+</ul>
+
+        </div>
+        
+        
+        
+        <a href="https://dev.to/new?prefill=---%0Atitle%3A%20%0Apublished%3A%20%0Atags%3A%20devchallenge%2C%20sentrychallenge%0A---%0A%0A%2AThis%20is%20a%20submission%20for%20the%20%5BSentry%20Agent%20Tracing%20Challenge%5D%28https%3A%2F%2Fdev.to%2Fchallenges%2Fsentry-2026-12-02%29%2A%0A%0A%23%23%20What%20I%20Built%0A%3C%21--%20Tell%20us%20about%20your%20agent%3A%20what%20it%20does%2C%20who%20it%27s%20for%2C%20and%20which%20model%20and%20harness%20it%20runs%20on.%20--%3E%0A%0A%23%23%20Demo%0A%3C%21--%20Embed%20or%20link%20a%20demo%20video%2C%20or%20share%20a%20working%20link%2C%20that%20shows%20your%20agent%20running.%20--%3E%0A%0A%23%23%20Code%0A%3C%21--%20Optional%3A%20link%20your%20agent%27s%20code%20if%20it%27s%20public.%20A%20public%20repository%20isn%27t%20required%20for%20this%20challenge.%20--%3E%0A%0A%23%23%20How%20I%20Traced%20My%20Agent%20with%20Sentry%0A%3C%21--%20Walk%20us%20through%20how%20your%20agent%20is%20set%20up%20and%20how%20it%20sends%20traces%20to%20Sentry%3A%20the%20SDK%20you%20used%2C%20and%20where%20its%20model%20calls%2C%20tool%20calls%2C%20and%20token%20usage%20show%20up.%20--%3E%0A%3C%21--%20Tip%3A%20look%20in%20Dashboards%20%E2%86%92%20AI%20Agents%20%28Overview%2C%20Models%2C%20Tools%29%2C%20the%20AI%20Spans%20view%20of%20a%20trace%2C%20or%20the%20Conversations%20view.%20--%3E%0A%0A%23%23%20What%20the%20Traces%20Showed%0A%3C%21--%20Use%20your%20traces%20to%20walk%20us%20through%3A%20--%3E%0A%3C%21--%201.%20How%20the%20agent%20performs%20%28latency%2C%20tokens%2C%20cost%29%20--%3E%0A%3C%21--%202.%20What%20went%20wrong%20--%3E%0A%3C%21--%203.%20How%20you%20fixed%20it%20--%3E%0A%0A%23%23%20Traces%20and%20Screenshots%0A%3C%21--%20Required%3A%20include%20traces%20and%20screenshots%20from%20Sentry%20that%20back%20up%20what%20you%20wrote%20above.%20Just%20naming%20Sentry%20or%20showing%20its%20logo%20doesn%27t%20count.%20--%3E%0A%0A%23%23%20Bonus%0A%3C%21--%20Optional%3A%20did%20you%20use%20Conversations%2C%20find%20broken%20tool%20calls%2C%20or%20spot%20wasted%20tokens%3F%20Tell%20us%20what%20you%20found.%20If%20not%2C%20you%20can%20remove%20this%20section.%20--%3E%0A%0A%3C%21--%20Don%27t%20forget%20to%20add%20a%20cover%20image%20if%20you%20want%21%20--%3E%0A%0A%3C%21--%20Team%20Submissions%3A%20Please%20pick%20one%20member%20to%20publish%20the%20submission%20and%20credit%20teammates%20by%20listing%20their%20DEV%20usernames%20directly%20in%20the%20body%20of%20the%20post.%20--%3E%0A%0A%3C%21--%20Reminder%3A%20Each%20participant%20may%20submit%20one%20entry%2C%20individually%20or%20as%20part%20of%20a%20team%20of%20up%20to%20four%2C%20and%20may%20be%20part%20of%20only%20one%20entry.%20Winners%20are%20announced%20January%207%2C%202027.%20--%3E%0A%0A%3C%21--%20Thanks%20for%20participating%21%20--%3E" class="tw-font-semibold tw-text-dolphin hover:tw-text-dolphin-dark tw-ease-in-out tw-duration-300 tw-inline-block tw-mt-4 tw-border tw-border-solid tw-border-zinc-300 tw-px-4 tw-py-2 tw-rounded-md hover:tw-border-dolphin tw-transition-colors">
+  Submission Template
+  <svg class="tw-inline tw-w-4" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15.171 9.49897L0.498914 9.49891L0.500003 7.5L9.08455 7.49892L15.1703 7.49857L9.80686 2.13517L11.2211 0.720952L18.9992 8.49913L11.2211 16.2773L9.80686 14.8631L15.171 9.49897Z" fill="currentColor"></path>
+    </svg>
+</a>
+        
+        
+      </div>
+      <div class="challenge-panel__aside">
+        <div>
+          <h4>Judging Criteria</h4>
+          <ul>
+            
+            <li>Meaningful use of Sentry Agent Tracing</li>
+            
+            <li>How clearly the traces are explained</li>
+            
+            <li>Originality and creativity</li>
+            
+          </ul>
+        </div>
+        
+        <div>
+          
+          
+          <div class="challenge-panel__prize">
+          <h4>Top Prize</h4>
+          <div class="tw-text-black dark:tw-text-zinc-50">
+            <div class="tw-font-semibold tw-text-lg">Three winners: $1000 USD each</div>
+            <div class="tw-text-sm tw-text-zinc-600 dark:tw-text-zinc-400 tw-mt-1">
+              
+              + <a href="https://dev.to/++" class="tw-underline hover:tw-text-dolphin dark:hover:tw-text-dolphin">DEV++</a> Membership<br>
+              + Exclusive winner badge
+              
+            </div>
+          </div>
+          </div>
+          
+        </div>
+        
+      </div>
+    </div>
+    
+  </section>
+  
+  
+  
+  
+  
+  <section class="challenge-content-section">
+    <h2>
+      How To Participate
+    </h2>
+    <div class="challenge-copy challenge-panel">
+        <div class="content">
+          <p>Publish a post on DEV using the submission template above and be sure to include the required challenge tag <a href="https://dev.to/t/sentrychallenge">#sentrychallenge</a>.</p>
+<p>Each participant may submit <strong>one entry</strong>, individually or as part of a team. Teams of up to four people are welcome: publish one post per team and list your teammates' DEV handles in it. Each person may be part of only one entry, and if more than one is submitted, only the first will be considered. Participants must be 18+.</p>
+<p><strong>Every submission must:</strong></p>
+<ul>
+<li>Send agent traces to Sentry: model calls, tool calls, and token usage</li>
+<li>Use those traces to show how the agent is set up, how it performs, and how you debugged it</li>
+<li>Include traces and screenshots from Sentry, plus a brief write-up in the post</li>
+<li>Include a demo: a video or a working link</li>
+</ul>
+<p><strong>Bonus:</strong> use Conversations, find broken tool calls, or spot wasted tokens, and tell us about it in the Bonus section of the template.</p>
+<p>Projects on open-weight models and open-source harnesses fit well. Just naming Sentry or showing its logo doesn't count.</p>
+<p>If your project requires logging in, please provide testing credentials in your submission and/or instructions on how to best test it for judges.</p>
+
+        </div>
+    </div>
+  </section>
+  
+  
+  
+  
+  <section class="challenge-content-section">
+    <h2>
+      Helpful Links &amp; Resources
+    </h2>
+    <div class="challenge-panel challenge-split-content">
+      <div>
+        <div class="content">
+          <ul>
+<li><strong>Agent Tracing overview:</strong> <a href="https://docs.sentry.io/concepts/key-terms/agent-tracing/?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">docs.sentry.io</a></li>
+<li><strong>Setup guide:</strong> <a href="https://docs.sentry.io/product/agents/getting-started/?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">getting started with Agent Tracing</a></li>
+<li><strong>Finding Agent Tracing in Sentry:</strong> Go to Dashboards → AI Agents (Overview, Models, Tools). Once the SDK is set up, agent runs also appear in your traces. The AI Spans view filters the waterfall down to the agent, LLM and tool calls, and the Conversations view replays full chat sessions.</li>
+<li><strong>Python:</strong> <a href="https://docs.sentry.io/platforms/python/agent-tracing/?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">Agent Tracing for Python</a></li>
+<li><strong>Node.js:</strong> <a href="https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">Agent Tracing for Node.js</a></li>
+<li><strong>Workshops:</strong> <a href="https://sentry.io/resources/agent-tracing-series/?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">Agent Tracing workshop series</a></li>
+<li><strong>Questions:</strong> <a href="https://discord.com/invite/sentry?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">Sentry Community Discord</a></li>
+</ul>
+<p><strong>A note on credits:</strong> the free Developer plan includes Agent Tracing, with one user; your first free trial includes unlimited users. No promo code is needed.</p>
+
+        </div>
+      </div>
+      
+    </div>
+  </section>
+  
+  
+  
+  
+  <section class="challenge-content-section" aria-labelledby="challenge-faq-heading">
+    <h2 id="challenge-faq-heading">Frequently Asked Questions</h2>
+    <div class="content faq-content">
+      <h3 id="Participation" tabindex="-1">Participation</h3>
+<h4 id="Can-I-submit-more-than-once" tabindex="-1">Can I submit more than once?</h4>
+<p>No, each participant may submit one entry, individually or as part of a team, and may be part of only one entry. If more than one is submitted, only the first will be considered.</p>
+<h4 id="Can-I-work-on-a-team" tabindex="-1">Can I work on a team?</h4>
+<p>Yes, you can work on teams of up to four people.</p>
+<ul>
+<li>If you collaborate with anyone, you'll need to list their DEV handles in your submission post so we can award a badge to your entire team! <strong>Please only publish one submission per team.</strong></li>
+<li>DEV does not handle prize-splitting, so you will need to split all prizes amongst yourselves. Thank you for understanding!</li>
+</ul>
+<h4 id="How-old-do-I-have-to-be-to-participate" tabindex="-1">How old do I have to be to participate?</h4>
+<p>Participants need to be 18+ in order to participate.</p>
+<h4 id="If-I-live-in-X-am-I-eligible-to-participate" tabindex="-1">If I live in X, am I eligible to participate?</h4>
+<p>For eligibility rules, see our <a href="https://dev.to/page/official-hackathon-rules">official challenge rules</a>.</p>
+<h3 id="Sentry-Agent-Tracing" tabindex="-1">Sentry Agent Tracing</h3>
+<h4 id="Do-I-need-to-pay-for-Sentry" tabindex="-1">Do I need to pay for Sentry?</h4>
+<p>No. The free Developer plan includes Agent Tracing with one user, and your first free trial includes unlimited users. No promo code is needed.</p>
+<h4 id="What-counts-as-using-Sentry-Agent-Tracing" tabindex="-1">What counts as using Sentry Agent Tracing?</h4>
+<p>Your project sends agent traces to Sentry, including model calls, tool calls, and token usage, and your post uses those traces to show how the agent is set up, how it performs, and how you debugged it. Just naming Sentry or showing its logo doesn't count.</p>
+<h4 id="Where-do-I-ask-questions" tabindex="-1">Where do I ask questions?</h4>
+<p>In the <a href="https://discord.com/invite/sentry?utm_source=dev.to&amp;utm_medium=challenge&amp;utm_campaign=dev-challenge">Sentry Community Discord</a>, or in the comments on the launch post.</p>
+<h3 id="Submission" tabindex="-1">Submission</h3>
+<h4 id="Can-my-submission-include-open-source-code" tabindex="-1">Can my submission include open source code?</h4>
+<p>Riffing on open source code and borrowing and improving on previous work/ideas is encouraged but it's important your changes are significant enough to ensure your submission is valid.</p>
+<h4 id="What-happens-if-my-submission-is-considered-plagiarized-or-invalid" tabindex="-1">What happens if my submission is considered plagiarized or invalid?</h4>
+<p>Anything deemed to be plagiarism will not be eligible for prizes. Incidental plagiarism may simply result in your disqualification from the challenge (regardless of the number of other valid submissions you have published). Egregious plagiarism will result in your suspension from DEV entirely. Any non-generic, non-trivial usage of prior work, including open source code must be credited in your submission.</p>
+<h4 id="Do-submissions-have-to-be-in-English" tabindex="-1">Do submissions have to be in English?</h4>
+<p>Non-English submissions are eligible for a completion badge but not eligible for prizes due to the current limitations of our judges. We will not be judging on mastery of the English language, so please don't let this deter you from submitting if you are not a native English speaker! We hope to evolve this in the future to be more accommodating.</p>
+<h4 id="Can-I-use-AI" tabindex="-1">Can I use AI?</h4>
+<p>Use of AI is allowed as long as all other rules are followed. We want to give you a chance to show off your skills in realistic scenarios. If you use AI tools to help you achieve your submission, all the power to you.</p>
+<h3 id="Judging-and-Prizing" tabindex="-1">Judging and Prizing</h3>
+<h4 id="Can-there-be-ties" tabindex="-1">Can there be ties?</h4>
+<p>In the event of a tie in scoring between judges, the judges will select the entry that received the highest number of positive reactions on their DEV post to determine the winner.</p>
+<h4 id="How-will-I-know-if-I-won" tabindex="-1">How will I know if I won?</h4>
+<p>Winners will be announced in a DEV post on the winner announcement date noted in our key dates section.</p>
+<h4 id="When-will-I-receive-my-DEV-badge" tabindex="-1">When will I receive my DEV badge?</h4>
+<p>Both participation and winner badges will be awarded, in most cases, the same day as the winner announcement.</p>
+<h4 id="When-will-I-receive-my-prizes" tabindex="-1">When will I receive my prizes?</h4>
+<p>The DEV Team will contact you via the email associated with your DEV profile within, at most, 10 business days of the announcement date to share the details of claiming your prizes.</p>
+<h4 id="What-steps-do-I-need-to-take-to-receive-my-cash-prize" tabindex="-1">What steps do I need to take to receive my cash prize?</h4>
+<p>The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification.</p>
+
+    </div>
+  </section>
+  
+  
+  
+  <section class="challenge-content-section">
+    <h2>
+      Sentry Agent Tracing Challenge Rules </h2>
+    <div class="content">
+      <p>NO PURCHASE NECESSARY. Open only to 18+. Contest entry period ends December 27, 2026 at 11:59 PM PST. Contest is void where prohibited or restricted by law or regulation. All entries must be submitted during the contest period. For Official Rules, see <a href="https://dev.to/page/sentry-2026-12-02-contest-rules">Sentry Agent Tracing Challenge Contest Rules</a> and <a href="https://dev.to/page/official-hackathon-rules">General Contest Official Rules</a>.</p>
+
+    </div>
+  </section>
+  
+</div>
+
+<script>
+
+  function enhanceChallengeFaq() {
+    document.querySelectorAll('.faq-content:not(.faq-content--enhanced)').forEach((faq, faqIndex) => {
+      const children = Array.from(faq.children);
+
+      if (!children.some((child) => child.tagName === 'H4')) return;
+
+      faq.replaceChildren();
+      faq.classList.add('faq-content--enhanced');
+
+      let group;
+      let groupIndex = 0;
+      let items;
+      let answer;
+
+      const createGroup = (heading) => {
+        group = document.createElement(heading ? 'section' : 'div');
+        group.className = 'faq-group';
+        items = document.createElement('div');
+        items.className = 'faq-group__items';
+
+        if (heading) {
+          heading.id ||= `challenge-faq-${faqIndex}-${groupIndex}`;
+          heading.classList.add('faq-group__title');
+          group.setAttribute('aria-labelledby', heading.id);
+          group.append(heading);
+        } else {
+          group.classList.add('faq-group--uncategorized');
+        }
+
+        group.append(items);
+        faq.append(group);
+        groupIndex += 1;
+        answer = null;
+      };
+
+      children.forEach((child) => {
+        if (child.tagName === 'H3') {
+          createGroup(child);
+          return;
+        }
+
+        if (!group) createGroup();
+
+        if (child.tagName === 'H4') {
+          const item = document.createElement('details');
+          const summary = document.createElement('summary');
+          answer = document.createElement('div');
+
+          item.className = 'faq-item';
+          answer.className = 'faq-item__answer';
+          summary.append(child);
+          item.append(summary, answer);
+          items.append(item);
+          return;
+        }
+
+        if (answer) {
+          answer.append(child);
+        } else {
+          items.append(child);
+        }
+      });
+    });
+  }
+
+  enhanceChallengeFaq();
+
+  window.challenge = function(endDateString, calculatedStatus) {
+    const endDate = new Date(endDateString);
+    const difference = endDate - new Date();
+    const ended = (calculatedStatus === 'Ended' || difference <= 0);
+
+    return {
+      ended: ended,
+    }
+  }
+
+  window.eventSignup = function(nameSlug, varSlug) {
+    return {
+      isSignedUp: false,
+      nameSlug: nameSlug,
+      varSlug: varSlug,
+      loading: true,
+      showAuthError: false,
+      userSignedIn: false,
+
+      init() {
+        
+
+        this.userSignedIn = !!document.head.querySelector('meta[name="user-signed-in"][content="true"]') || !!document.body.getAttribute('data-user');
+        this.fetchStatus();
+      },
+
+      fetchStatus() {
+        if (!this.userSignedIn) {
+          this.loading = false;
+          return;
+        }
+        fetch('/events/' + this.nameSlug + '/' + this.varSlug + '/signup_status')
+          .then(res => {
+            if (!res.ok) throw new Error('Status check failed');
+            return res.json();
+          })
+          .then(data => {
+            this.isSignedUp = data.signed_up;
+            this.loading = false;
+          })
+          .catch(err => {
+            console.error('Error fetching signup status:', err);
+            this.loading = false;
+          });
+      },
+
+      toggleSignup() {
+        if (!this.userSignedIn) {
+          window.location.href = '/enter?return_to=' + encodeURIComponent(window.location.pathname + window.location.search);
+          return;
+        }
+        
+        this.loading = true;
+        const tokenMeta = document.querySelector("meta[name='csrf-token']");
+        const csrfToken = tokenMeta ? tokenMeta.getAttribute('content') : '';
+
+        fetch('/events/' + this.nameSlug + '/' + this.varSlug + '/signup.json', {
+          method: this.isSignedUp ? 'DELETE' : 'POST',
+          headers: {
+            'X-CSRF-Token': csrfToken,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          }
+        })
+        .then(res => {
+          if (!res.ok) throw new Error('Signup toggle failed');
+          return res.json();
+        })
+        .then(data => {
+          this.isSignedUp = data.signed_up;
+          this.$dispatch('notify', this.isSignedUp ? "You've successfully signed up for this challenge!" : "You've unregistered from this challenge.");
+        })
+        .catch(err => {
+          console.error('Error during event signup:', err);
+          this.showAuthError = true;
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      }
+    }
+  }
+
+  
+    window.following = function() {
+      return {
+        isFollowing: false,
+        tagId: null,
+        showAuthError: false,
+      }
+    }
+   
+</script>
+
+  <div x-data="snackbar()" x-transition x-show="trigger" @notify.window="show($event.detail)" @notify-error.window="showError($event.detail)" 
+       :class="isError ? 'tw-bg-red-600' : 'tw-bg-zinc-900'" 
+       class="tw-fixed tw-left-8 tw-bottom-8 tw-rounded-md tw-text-zinc-50 tw-py-2 tw-px-4"
+       style="display: none;">
+    <span x-text="message"></span>
+    <button type="button" @click="trigger = false" class="tw-ml-2 tw-rounded-md tw-p-2 tw-font-semibold tw-text-zinc-50 hover:tw-bg-zinc-800">
+      Dismiss
+    </button>
+  </div>
+</div>
+
+<script>
+  function snackbar() {
+    return {
+      trigger: false,
+      message: '',
+      timeoutId: '',
+      isError: false,
+      show: function(message) {
+        clearTimeout(this.timeOutId);
+        this.message = message;
+        this.isError = false;
+        this.trigger = true;
+
+        this.timeOutId = setTimeout(() => {
+          this.trigger = false;
+        },5000)
+      },
+      showError: function(message) {
+        clearTimeout(this.timeOutId);
+        this.message = message;
+        this.isError = true;
+        this.trigger = true;
+
+        this.timeOutId = setTimeout(() => {
+          this.trigger = false;
+        },5000)
+      }
+    };
+  }
+</script>
+
+  </div>
+</div>
+
+</div>
+
+
+    
+  
+</main>
+  <div class="js-billboard-container pb-4 crayons-layout__comments-billboard" data-async-url="/bmar11/page_fixed_bottom?page_id=1313"></div>
+  <script src="https://assets.dev.to/assets/billboard-058eda1a3c1138df8bb68950b570d2d94da4d1556866ae85641f721bdc121123.js" defer="defer"></script>
+<script src="https://assets.dev.to/assets/pageFunctionality-29aef04e1487af25148b0061244c993bdf0d3a0eac17acc3008c19a2e45de762.js" defer="defer"></script>
+
+    <div id="runtime-banner-container"></div>
+    <div id="i18n-translations" data-locale="en" data-translations="{&quot;en&quot;:{&quot;core&quot;:{&quot;add_comment&quot;:&quot;Add comment&quot;,&quot;beta&quot;:&quot;beta&quot;,&quot;comment&quot;:&quot;Comment&quot;,&quot;copy_link&quot;:&quot;Copy link&quot;,&quot;edit_profile&quot;:&quot;Edit profile&quot;,&quot;follow&quot;:&quot;Follow&quot;,&quot;follow_back&quot;:&quot;Follow back&quot;,&quot;following&quot;:&quot;Following&quot;,&quot;image_upload_server_error&quot;:&quot;A server error has occurred!&quot;,&quot;like&quot;:&quot;Like&quot;,&quot;loading&quot;:&quot;loading...&quot;,&quot;reaction&quot;:&quot;Reaction&quot;,&quot;report_abuse&quot;:&quot;Report abuse&quot;,&quot;search&quot;:&quot;Search&quot;,&quot;success_settings&quot;:&quot;Successfully updated settings.&quot;,&quot;search_placeholder&quot;:&quot;Search...&quot;,&quot;search_find_related_posts&quot;:&quot;Find related posts...&quot;,&quot;search_powered_by&quot;:&quot;Powered by Algolia&quot;,&quot;search_submit_search&quot;:&quot;Submit search for advanced filtering.&quot;,&quot;search_displaying_recommendations&quot;:&quot;Displaying Algolia Recommendations — Start typing to search&quot;,&quot;article_form_save_changes&quot;:&quot;Save changes&quot;,&quot;article_form_schedule&quot;:&quot;Schedule&quot;,&quot;article_form_publish&quot;:&quot;Publish&quot;,&quot;article_form_loading_preview&quot;:&quot;Loading preview&quot;,&quot;article_form_preview_loaded&quot;:&quot;Preview loaded&quot;,&quot;article_form_co_authors&quot;:&quot;Co-authors&quot;,&quot;article_form_co_authors_description&quot;:&quot;Add up to 4 co-authors from %{org_name}.&quot;,&quot;article_form_co_authors_placeholder&quot;:&quot;Add up to 4...&quot;,&quot;article_form_co_author_invitations_description&quot;:&quot;Invite people who follow you. They&#39;ll be credited once they accept from their notifications.&quot;,&quot;article_form_co_author_invitations_placeholder&quot;:&quot;Search your followers...&quot;,&quot;article_form_co_author_invitations_declined&quot;:&quot;Declined: %{names}&quot;,&quot;article_form_co_author_invitation_new&quot;:&quot;Invite on save&quot;,&quot;article_form_co_author_invitation_pending&quot;:&quot;Pending&quot;,&quot;article_form_co_author_invitation_accepted&quot;:&quot;Accepted&quot;,&quot;article_form_co_author_invitation_edit&quot;:&quot;Edit %{name}&quot;,&quot;article_form_co_author_invitation_remove&quot;:&quot;Remove %{name}&quot;,&quot;comments_preview&quot;:&quot;Preview&quot;,&quot;comments_continue_editing&quot;:&quot;Continue editing&quot;,&quot;survey_enter_response&quot;:&quot;Enter your response here...&quot;,&quot;survey_thank_you_response&quot;:&quot;Thank you for your response.&quot;,&quot;survey_thank_you_completing&quot;:&quot;Thank you for completing the survey!&quot;,&quot;dashboard_analytics_readers&quot;:&quot;Readers&quot;,&quot;dashboard_analytics_avg_read_time&quot;:&quot;avg. read time %{seconds}s&quot;,&quot;dashboard_analytics_comments&quot;:&quot;Comments&quot;,&quot;dashboard_analytics_reactions&quot;:&quot;Reactions&quot;,&quot;dashboard_analytics_unique_reactors&quot;:{&quot;one&quot;:&quot;from %{count} unique user&quot;,&quot;other&quot;:&quot;from %{count} unique users&quot;},&quot;dashboard_analytics_bookmarks&quot;:&quot;Bookmarks&quot;,&quot;dashboard_analytics_followers&quot;:&quot;New Followers&quot;,&quot;top_contributors_empty&quot;:&quot;No engagers found for this period.&quot;,&quot;top_contributors_reactions&quot;:{&quot;one&quot;:&quot;reaction&quot;,&quot;other&quot;:&quot;reactions&quot;},&quot;top_contributors_comments&quot;:{&quot;one&quot;:&quot;comment&quot;,&quot;other&quot;:&quot;comments&quot;},&quot;top_contributors_gems&quot;:{&quot;one&quot;:&quot;gem&quot;,&quot;other&quot;:&quot;gems&quot;},&quot;top_contributors_weight_note&quot;:&quot;Gems and comments carry more weight&quot;,&quot;follower_engagement_ratio&quot;:&quot;%{ratio}% of followers engaged&quot;,&quot;follower_engagement_detail&quot;:&quot;(%{engaged} of %{total})&quot;,&quot;dashboard_analytics_no_data&quot;:&quot;No data available for this period&quot;,&quot;dashboard_analytics_no_referrers&quot;:&quot;No traffic sources yet&quot;,&quot;stats_by&quot;:&quot;by&quot;,&quot;editor_new_title&quot;:&quot;New post title here...&quot;,&quot;editor_body_placeholder&quot;:&quot;Write your post content here...&quot;,&quot;tags_field_label&quot;:&quot;Add up to 4 tags&quot;,&quot;tags_field_placeholder&quot;:&quot;Add up to 4 tags...&quot;,&quot;counted_organization&quot;:{&quot;one&quot;:&quot;%{count} organization&quot;,&quot;other&quot;:&quot;%{count} organizations&quot;},&quot;counted_user&quot;:{&quot;one&quot;:&quot;%{count} person&quot;,&quot;other&quot;:&quot;%{count} people&quot;},&quot;not_following&quot;:&quot;You&#39;re not following anyone&quot;,&quot;following_everyone&quot;:&quot;You&#39;re following %{details} (everyone)&quot;,&quot;you_are_following&quot;:&quot;You&#39;re following&quot;,&quot;and&quot;:&quot;and&quot;,&quot;embed_sandbox&quot;:{&quot;deferred_message&quot;:&quot;Interactive widget deferred to keep page performance smooth.&quot;,&quot;load_widget&quot;:&quot;Load widget&quot;,&quot;throttled_message&quot;:&quot;Widget was throttled by performance protection.&quot;,&quot;reload_widget&quot;:&quot;Reload widget&quot;,&quot;dismiss&quot;:&quot;Dismiss&quot;,&quot;stopped_responding&quot;:&quot;This widget stopped responding and was paused to keep your browser smooth.&quot;,&quot;slow_responding&quot;:&quot;This widget is taking too long to respond.&quot;,&quot;pause&quot;:&quot;Pause&quot;,&quot;paused&quot;:&quot;Widget paused.&quot;,&quot;resume_widget&quot;:&quot;Resume widget&quot;,&quot;reload&quot;:&quot;Reload&quot;,&quot;navigation_blocked&quot;:&quot;Navigation inside this embedded widget was blocked for your security.&quot;,&quot;preview_error&quot;:&quot;Unable to render sandboxed preview right now.&quot;}}}}"></div>
+  </div>
+</div>
+
+
+<footer id="footer" class="crayons-footer print-hidden">
+  <div id="footer-container" class="crayons-footer__container">
+
+
+
+    <p class="fs-s crayons-footer__description">
+      <a class="c-link c-link--branded fw-medium" aria-label="DEV Community Home" href="/">DEV Community</a> — A space to discuss and keep up software development and manage your software career
+    </p>
+
+    <ul class="footer__nav-links flex gap-2 justify-center flex-wrap fs-s p-0" style="" />
+        <li class="footer__nav-link flex items-center">
+    <a href="/">
+      Home
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/challenges">
+      DEV Challenges
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/++">
+      DEV++
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/videos">
+      Videos
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/help">
+      DEV Help
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/advertise">
+      Advertise on DEV
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/organizations">
+      Organization Accounts
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/orgs">
+      Organization Showcase
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/about">
+      About
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/contact">
+      Contact
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="https://shop.forem.com/">
+      DEV Shop
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="https://mlh.io/">
+      MLH
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+
+    </ul>
+
+    <ul class="footer__nav-links flex gap-2 justify-center flex-wrap fs-s p-0" style="" />
+        <li class="footer__nav-link flex items-center">
+    <a href="/code-of-conduct">
+      Code of Conduct
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/privacy">
+      Privacy Policy
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/terms">
+      Terms of Use
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+
+    </ul>
+
+    <div class="fs-s">
+      <p>Built on <a class="c-link c-link--branded" target="_blank" rel="noopener" href="https://www.forem.com">Forem</a> — the <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to/t/opensource">open source</a> software that powers <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to">DEV</a> and other inclusive communities.</p>
+      <p>Made with love and <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to/t/rails">Ruby on Rails</a>. DEV Community <span title="copyright">&copy;</span> 2016 - 2026.</p>
+    </div>
+  </div>
+</footer>
+<div id="snack-zone"></div>
+<div id="global-signup-modal" class="authentication-modal hidden">
+  <div class="authentication-modal__container">
+    <figure class="authentication-modal__image-container">
+      <img class="authentication-modal__image" src="https://media2.dev.to/dynamic/image/width=190,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png"
+        alt="DEV Community" loading="lazy" />
+    </figure>
+    <div class="authentication-modal__content">
+      <p class="authentication-modal__description">
+          We&#39;re a place where coders share, stay up-to-date and grow their careers.
+      </p>
+    </div>
+    <div class="authentication-modal__actions">
+      <a href="/enter?signup_subforem=1" class="crayons-btn" aria-label="Log in" data-no-instant>
+        Log in
+      </a>
+      <a href="/enter?signup_subforem=1&amp;state=new-user" class="crayons-btn crayons-btn--ghost-brand js-global-signup-modal__create-account" aria-label="Create new account" data-no-instant>
+        Create account
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="https://assets.dev.to/assets/signupModalShortcuts-af07e708ef5be2ee5d19d0fc2b8cfafabf235b5282136480e15f4f9f1c15ad3a.js" defer="defer"></script>
+<div id="cookie-consent"></div>
+  <div id="reaction-category-resources" class="hidden" aria-hidden="true">
+    <img data-name="Like" data-slug="like" data-position="1" src="https://assets.dev.to/assets/sparkle-heart-5f9bee3767e18deb1bb725290cb151c25234768a0e9a2bd39370c382d02920cf.svg" width="18" height="18" />
+    <img data-name="Unicorn" data-slug="unicorn" data-position="2" src="https://assets.dev.to/assets/multi-unicorn-b44d6f8c23cdd00964192bedc38af3e82463978aa611b4365bd33a0f1f4f3e97.svg" width="18" height="18" />
+    <img data-name="Exploding Head" data-slug="exploding_head" data-position="3" src="https://assets.dev.to/assets/exploding-head-daceb38d627e6ae9b730f36a1e390fca556a4289d5a41abb2c35068ad3e2c4b5.svg" width="18" height="18" />
+    <img data-name="Raised Hands" data-slug="raised_hands" data-position="4" src="https://assets.dev.to/assets/raised-hands-74b2099fd66a39f2d7eed9305ee0f4553df0eb7b4f11b01b6b1b499973048fe5.svg" width="18" height="18" />
+    <img data-name="Fire" data-slug="fire" data-position="5" src="https://assets.dev.to/assets/fire-f60e7a582391810302117f987b22a8ef04a2fe0df7e3258a5f49332df1cec71e.svg" width="18" height="18" />
+</div>
+    <script data-no-instant>
+  var userSignedIn = false;
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initAuth();
+  } else {
+    document.addEventListener('DOMContentLoaded', initAuth);
+  }
+
+  function initAuth() {
+
+      function authenticateUser(token) {
+        fetch('/auth_pass/token_login', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': getMetaContent('csrf-token'),
+          },
+          body: JSON.stringify({ token: token }),
+        })
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          if (data.success) {
+            if (document.head.querySelector('meta[name="user-signed-in"][content="false"]')) {
+              location.reload();
+            }
+          }
+        })
+        .catch(function(error) {
+          console.error('Error during authentication:', error);
+        });
+      }
+
+      function getMetaContent(name) {
+        var element = document.querySelector('meta[name="' + name + '"]');
+        return element ? element.getAttribute('content') : '';
+      }
+  }
+</script>
+  
+  
+  </body>
+  </html>
+
